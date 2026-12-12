@@ -262,3 +262,50 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
   }
  });
 })();
+
+
+/* ATLAS workspace controls: themes, responsive rail, voice, search destinations and calendar. */
+(()=>{
+ const themes=["royal","black","midnight","light","whiteblue","system"],select=document.getElementById("atlasTheme");
+ function applyTheme(value){const chosen=themes.includes(value)?value:"royal";if(chosen==="system"){const dark=matchMedia("(prefers-color-scheme: dark)").matches;document.body.dataset.theme=dark?"royal":"light";}else document.body.dataset.theme=chosen;if(select)select.value=chosen;localStorage.setItem("atlas_theme",chosen);}
+ applyTheme(localStorage.getItem("atlas_theme")||"royal");select?.addEventListener("change",()=>applyTheme(select.value));
+ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(localStorage.getItem("atlas_theme")==="system")applyTheme("system");});
+ document.getElementById("railThemeFocus")?.addEventListener("click",()=>{select?.focus();select?.click();});
+ const rail=document.getElementById("atlasRail"),collapse=document.getElementById("railCollapse"),scrim=document.getElementById("railScrim");
+ collapse?.addEventListener("click",()=>{document.body.classList.toggle("rail-expanded");collapse.textContent=document.body.classList.contains("rail-expanded")?"›":"‹";collapse.setAttribute("aria-expanded",String(document.body.classList.contains("rail-expanded")));});
+ const openRail=()=>document.body.classList.add("rail-open"),closeRail=()=>document.body.classList.remove("rail-open");
+ document.getElementById("mobileRailOpen")?.addEventListener("click",openRail);scrim?.addEventListener("click",closeRail);
+ rail?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeRail));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRail();});
+ // Voice input uses the browser speech-recognition capability when available.
+ document.getElementById("atlasVoiceSearch")?.addEventListener("click",()=>{
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Speech){alert("Voice search is not supported in this browser. Try the latest Chrome or Edge.");return;}
+  const recognition=new Speech();recognition.lang=navigator.language||"en-US";recognition.interimResults=false;
+  const btn=document.getElementById("atlasVoiceSearch");btn.textContent="Listening…";btn.disabled=true;
+  recognition.onresult=e=>{document.getElementById("query").value=e.results[0][0].transcript;document.getElementById("searchForm").requestSubmit();};
+  recognition.onerror=()=>alert("Voice search could not hear you. Please try again.");recognition.onend=()=>{btn.textContent="🎙";btn.disabled=false;};recognition.start();
+ });
+ // External search verticals are clearly opened as provider destinations; no false claim of an ATLAS index.
+ const form=document.getElementById("searchForm"),query=document.getElementById("query");
+ form?.addEventListener("submit",e=>{
+  const mode=window.__atlasHybridMode||"all";const q=query.value.trim();if(!q)return;
+  const routes={web:"https://www.google.com/search?q=",images:"https://www.google.com/search?tbm=isch&q=",videos:"https://www.youtube.com/results?search_query=",news:"https://news.google.com/search?q=",books:"https://books.google.com/books?q="};
+  if(routes[mode]){e.preventDefault();e.stopImmediatePropagation();window.open(routes[mode]+encodeURIComponent(q),"_blank","noopener,noreferrer");}
+ },true);
+ // Recent search chips are local to this browser.
+ const refreshRecent=()=>{const wrap=document.getElementById("atlasRecentStrip"),list=document.getElementById("atlasRecentItems");if(!wrap||!list)return;let items=[];try{items=JSON.parse(localStorage.getItem("atlas_recent_searches")||"[]");}catch{}wrap.hidden=!items.length;list.innerHTML=items.slice(0,5).map(q=>'<button type="button" data-atlas-recent="'+encodeURIComponent(q)+'">'+q.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</button>').join("");list.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{query.value=decodeURIComponent(b.dataset.atlasRecent);form.requestSubmit();}));};
+ refreshRecent();document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",()=>setTimeout(refreshRecent,400)));
+ document.getElementById("clearAtlasRecent")?.addEventListener("click",()=>{localStorage.removeItem("atlas_recent_searches");refreshRecent();});
+ // Calendar events are persisted locally. They are not synced to DIMA ONE or another device.
+ const overlay=document.getElementById("atlasCalendarOverlay"),list=document.getElementById("atlasEventList"),eventForm=document.getElementById("atlasEventForm");
+ let events=[];try{events=JSON.parse(localStorage.getItem("atlas_calendar_events")||"[]");if(!Array.isArray(events))events=[];}catch{events=[];}
+ const save=()=>localStorage.setItem("atlas_calendar_events",JSON.stringify(events));
+ const render=()=>{events.sort((a,b)=>(a.date+" "+(a.time||"")).localeCompare(b.date+" "+(b.time||"")));document.getElementById("atlasEventCount").textContent=events.length+" event"+(events.length===1?"":"s");list.innerHTML=events.length?events.map(ev=>'<article class="calendar-event"><div><b>'+esc(ev.title)+'</b><small>'+esc(ev.date)+(ev.time?" · "+esc(ev.time):"")+(ev.description?" · "+esc(ev.description):"")+'</small></div><button type="button" data-remove-event="'+ev.id+'" aria-label="Delete '+esc(ev.title)+'">Delete</button></article>').join(""):'<div class="calendar-empty">No events yet. Add a study session, deadline or reminder above.</div>';list.querySelectorAll("[data-remove-event]").forEach(b=>b.addEventListener("click",()=>{events=events.filter(x=>x.id!==b.dataset.removeEvent);save();render();}));};
+ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const open=()=>{overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";render();};
+ const close=()=>{overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";};
+ document.getElementById("calendarOpen")?.addEventListener("click",open);document.getElementById("calendarClose")?.addEventListener("click",close);overlay?.addEventListener("click",e=>{if(e.target===overlay)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ const date=document.getElementById("atlasEventDate");if(date)date.value=new Date().toISOString().slice(0,10);
+ eventForm?.addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("atlasEventTitle").value.trim(),day=date.value;if(!title||!day)return;events.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,date:day,time:document.getElementById("atlasEventTime").value,description:document.getElementById("atlasEventDescription").value.trim()});save();eventForm.reset();date.value=new Date().toISOString().slice(0,10);render();});
+})();
