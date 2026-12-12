@@ -3,8 +3,10 @@
 ATLAS is a responsive academic discovery homepage hosted on GitHub Pages.
 
 ## Current features
-- Google-style academic search interface.
-- Live scholarly-work search using the public OpenAlex Works API.
+- Redesigned academic discovery search using the public OpenAlex Works API, with advanced phrase/author/year/open-access filters and relevance, newest and most-cited sorting.
+- ATLAS INTELLIGENCE AI Mode, connected to the CONCORD AI Worker, for general questions and analysis grounded in current ATLAS search records.
+- Separate DIMA Network toggle listing all DIMA platforms, links and their purposes.
+- Search keyboard shortcuts (`/` or `Ctrl/Cmd + K`), loading shimmer, animated result cards and recent-search dashboard.
 - Filters for articles, books and dissertations, plus a publication-year filter.
 - Result metadata, abstracts where available, DOI links and open-access links.
 - Direct links to Google Scholar for title-specific follow-up searches.
@@ -13,6 +15,12 @@ ATLAS is a responsive academic discovery homepage hosted on GitHub Pages.
 
 ## Deploy
 This is a static GitHub Pages site. In repository settings, enable Pages from the main branch and root folder if it is not already enabled.
+
+## ATLAS INTELLIGENCE
+- Frontend endpoint: `https://concord-ai-api.dvoltty.workers.dev/api/atlas/intelligence`.
+- The endpoint uses the existing CONCORD AI provider fallback chain and Cloudflare D1 rate limiting (18 requests per connection per hour).
+- Search titles, author names, publication years, abstracts and source links are sent as optional context; ATLAS INTELLIGENCE can also answer general questions without a search.
+- AI responses may be inaccurate. Verify important claims against the original sources.
 
 ## Data and access notes
 - OpenAlex supplies scholarly metadata; availability of abstracts and full text depends on the source record and rights.
