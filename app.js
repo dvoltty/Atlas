@@ -10,6 +10,40 @@ function savePrivacyChoice(choice,analytics){localStorage.setItem("atlas_privacy
 async function loadAtlasUser(){const token=sessionStorage.getItem("atlas_access_token");if(!token){renderAtlasUser(null);return;}try{const r=await fetch(DIMA_ONE_API+"/api/me",{headers:{Authorization:"Bearer "+token}});if(!r.ok)throw Error("Session expired");const d=await r.json();renderAtlasUser(d.user);}catch{sessionStorage.removeItem("atlas_access_token");sessionStorage.removeItem("atlas_user");renderAtlasUser(null);}}
 async function handleAtlasOAuthReturn(){const p=new URLSearchParams(location.search),code=p.get("code"),returnedState=p.get("state");if(!code&&!p.get("error"))return;if(p.get("error")){alert("DIMA ONE sign-in was not completed: "+p.get("error"));history.replaceState({},document.title,location.pathname+location.hash);return;}const expected=sessionStorage.getItem("atlas_oauth_state"),verifier=sessionStorage.getItem("atlas_pkce_verifier");if(!expected||!verifier||returnedState!==expected){alert("The sign-in security check failed. Please try again.");history.replaceState({},document.title,location.pathname+location.hash);return;}try{const r=await fetch(DIMA_ONE_API+"/oauth/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({client_id:ATLAS_CLIENT_ID,redirect_uri:ATLAS_REDIRECT,code,code_verifier:verifier})});const d=await r.json();if(!r.ok)throw Error(d.error||"Could not complete sign-in.");sessionStorage.setItem("atlas_access_token",d.access_token);sessionStorage.setItem("atlas_user",JSON.stringify(d.user));sessionStorage.removeItem("atlas_oauth_state");sessionStorage.removeItem("atlas_pkce_verifier");history.replaceState({},document.title,location.pathname+location.hash);renderAtlasUser(d.user);}catch(e){alert(e.message);history.replaceState({},document.title,location.pathname+location.hash);}}
 $("#year").textContent=new Date().getFullYear();
+
+// ATLAS by DIMA app launcher and planned services
+const atlasServiceGroups=[
+ ["DIMA Office","Mail","Calendar","Contacts","Drive","Docs","Sheets","Slides","Forms","Drawings"],
+ ["DIMA Communication","Meet","Chat","Messages","Groups","Voice"],
+ ["DIMA Intelligence","AI assistant","Notebook","Search","Lens","Scholar","Books","Trends","Alerts","Finance"],
+ ["DIMA Maps & Travel","Maps","Earth","My Maps","Street View","Travel"],
+ ["DIMA Media","Video","Music","Kids","Creator Studio","Photos","News","Arts & Culture"],
+ ["DIMA Device & Utilities","Browser","Remote Desktop","App Store","Books","Games","Files","Keyboard","Translate","Authenticator","Password Manager","Wallet","Home","Fit","Family","Find Hub","Wellbeing","Safety","Recorder"],
+ ["DIMA Publishing & Learning","Blogger","Sites","Classroom","Tasks","Keep","Vids"]
+];
+function showComingSoon(){const overlay=$("#comingOverlay");if(overlay){overlay.hidden=false;document.body.style.overflow="hidden";}}
+function hideComingSoon(){const overlay=$("#comingOverlay");if(overlay){overlay.hidden=true;document.body.style.overflow="";}}
+function renderAtlasServices(){
+ const list=$("#atlasAppsList");if(!list)return;
+ list.innerHTML=atlasServiceGroups.map(([group,...items],index)=>'<section class="apps-group"><h3>'+clean(group)+'</h3><div class="apps-group-grid">'+items.map((item,n)=>'<button type="button" class="apps-service" data-service="'+clean(item)+'"><span class="apps-service-icon">'+clean(item.charAt(0))+'</span><span>'+clean(item)+'</span><small>Coming soon</small></button>').join("")+'</div></section>').join("");
+ list.querySelectorAll("[data-service]").forEach(btn=>btn.addEventListener("click",showComingSoon));
+}
+(()=>{
+ const toggle=$("#atlasAppsToggle"),panel=$("#atlasAppsPanel");
+ if(!toggle||!panel)return;
+ renderAtlasServices();
+ function setOpen(open){panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));}
+ toggle.addEventListener("click",()=>setOpen(panel.hidden));
+ $("#atlasAppsClose").addEventListener("click",()=>setOpen(false));
+ document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)setOpen(false);});
+})();
+$("#aiModeTrigger")?.addEventListener("click",showComingSoon);
+document.querySelectorAll("[data-ai-coming]").forEach(btn=>btn.addEventListener("click",showComingSoon));
+$("#comingClose")?.addEventListener("click",hideComingSoon);
+$("#comingDone")?.addEventListener("click",hideComingSoon);
+$("#comingOverlay")?.addEventListener("click",e=>{if(e.target.id==="comingOverlay")hideComingSoon();});
+
 $("#menuToggle").addEventListener("click",()=>document.querySelector(".topbar").classList.toggle("nav-open"));
 function clean(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function abstractText(inv){if(!inv)return "";const words=[];for(const [word,positions] of Object.entries(inv))for(const p of positions)words[p]=word;return words.filter(Boolean).join(" ");}
