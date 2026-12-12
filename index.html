@@ -81,6 +81,13 @@
 <main>
 <section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p><div class="atlas-rotator" aria-live="polite"><span class="rotator-dot"></span><span id="atlasRotatingLine">Discover research that moves your ideas forward.</span></div>
 <form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search anything — a topic, question, paper or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button><button class="ai-mode-trigger" id="aiModeTrigger" type="button"><span class="ai-spark">✦</span> AI Mode</button></form>
+<div class="hybrid-search-tabs" role="group" aria-label="Choose search source">
+<button type="button" class="hybrid-tab active" data-search-mode="all">All sources</button>
+<button type="button" class="hybrid-tab" data-search-mode="academic">Academic</button>
+<button type="button" class="hybrid-tab" data-search-mode="dima">DIMA Network</button>
+<button type="button" class="hybrid-tab" data-search-mode="web">Web search ↗</button>
+</div>
+<div class="hybrid-search-note" id="hybridSearchNote">Search scholarly literature and discover relevant DIMA platforms. Choose Web search to continue on Google.</div>
 <div class="search-options"><span>Explore:</span><button data-query="artificial intelligence in education">AI in education</button><button data-query="climate change">Climate change</button><button data-query="entrepreneurship">Entrepreneurship</button><button data-query="public health">Public health</button><button type="button" class="advanced-open" id="advancedSearchToggle" aria-expanded="false">Advanced search ⚙</button></div>
 <div class="advanced-search-panel" id="advancedSearchPanel" hidden>
  <div class="advanced-panel-head"><b>Refine your discovery</b><span>Search scholarly records with more control.</span></div>
