@@ -1,0 +1,34 @@
+/* ATLAS exam-only search experience */
+body.atlas-exam-only .atlas-primary-nav .atlas-nav-group:not(:has(#dimaNetworkNav)){display:none!important}
+body.atlas-exam-only .rail-scroll .rail-group:not([aria-label="DIMA Ecosystem"]){display:none!important}
+body.atlas-exam-only .hero-eyebrow{letter-spacing:.18em}
+body.atlas-exam-only .hero h1{max-width:850px}
+body.atlas-exam-only .hero h1:after{content:"";display:block}
+body.atlas-exam-only .hero-copy{max-width:650px}
+body.atlas-exam-only .ticker,body.atlas-exam-only #tools,body.atlas-exam-only #resources,body.atlas-exam-only #atlasNews,body.atlas-exam-only #opportunities,body.atlas-exam-only #courses,body.atlas-exam-only .callout{display:none!important}
+body.atlas-exam-only .atlas-network-entry{margin-top:3rem}
+body.atlas-exam-only .atlas-exam-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px auto 0;max-width:960px;padding:14px 16px;border:1px solid rgba(148,163,184,.25);border-radius:16px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px)}
+body.atlas-exam-only .atlas-exam-filters label{display:grid;gap:6px;min-width:170px;flex:1;color:var(--muted,#aab7cf);font-size:12px;font-weight:700}
+body.atlas-exam-only .atlas-exam-filters select{width:100%;min-height:42px;padding:8px 11px;border:1px solid rgba(148,163,184,.3);border-radius:10px;background:var(--surface,#101d39);color:inherit}
+body.atlas-exam-only .atlas-exam-scope{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#78d6b0;padding:10px 0}
+body.atlas-exam-only .atlas-search-hint{font-size:12px;color:var(--muted,#aab7cf);padding:6px 10px;border:1px solid rgba(148,163,184,.2);border-radius:20px}
+body.atlas-exam-only .hero-trust-pills span{display:none}
+body.atlas-exam-only .hero-trust-pills span:nth-child(-n+3){display:inline-flex}
+body.atlas-exam-only .hero-trust-pills span:nth-child(1):before{content:"JAMB"}
+body.atlas-exam-only .hero-trust-pills span:nth-child(2):before{content:"WAEC"}
+body.atlas-exam-only .hero-trust-pills span:nth-child(3):before{content:"NECO"}
+body.atlas-exam-only .hero-trust-pills span{font-size:0}
+body.atlas-exam-only .hero-trust-pills span:before{font-size:12px}
+body.atlas-exam-only .atlas-question-card{padding:22px;margin:0 0 16px;border:1px solid rgba(148,163,184,.22);border-radius:18px;background:var(--card,rgba(255,255,255,.045));box-shadow:0 14px 34px rgba(0,0,0,.12)}
+body.atlas-exam-only .atlas-question-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+body.atlas-exam-only .atlas-question-number{font-size:10px;letter-spacing:.15em;color:var(--muted,#aab7cf);font-weight:800}
+body.atlas-exam-only .atlas-question-tag{font-size:11px;padding:6px 10px;border-radius:20px;background:rgba(70,130,255,.13);color:#83b5ff}
+body.atlas-exam-only .atlas-question-meta{font-size:12px;color:var(--muted,#aab7cf);margin:12px 0 7px}
+body.atlas-exam-only .atlas-question-card h3{font-size:17px;line-height:1.55;margin:0 0 12px}
+body.atlas-exam-only .atlas-question-options{padding-left:25px;line-height:1.9}
+body.atlas-exam-only .atlas-answer-toggle{border:1px solid rgba(100,150,255,.4);border-radius:10px;padding:9px 13px;background:rgba(70,130,255,.12);color:inherit;cursor:pointer;font-weight:700}
+body.atlas-exam-only .atlas-answer{margin-top:14px;padding:14px;border-radius:12px;background:rgba(39,174,126,.1);border:1px solid rgba(39,174,126,.24)}
+body.atlas-exam-only .atlas-answer p{margin:7px 0 0;line-height:1.65}
+body.atlas-exam-only .atlas-question-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,.16);font-size:10px;color:var(--muted,#aab7cf)}
+body.atlas-exam-only .atlas-question-foot a{color:#82b5ff}
+@media(max-width:640px){body.atlas-exam-only .atlas-exam-filters{display:grid;grid-template-columns:1fr 1fr}body.atlas-exam-only .atlas-exam-filters label:first-child{grid-column:1/-1}body.atlas-exam-only .atlas-question-card{padding:16px}body.atlas-exam-only .atlas-question-foot{flex-direction:column}}
