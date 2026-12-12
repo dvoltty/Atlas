@@ -54,7 +54,7 @@ document.querySelector("#results")?.scrollIntoView({behavior:"smooth",block:"sta
  }
  form.addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();runSearch();},true);
  document.addEventListener("click",e=>{const b=e.target.closest("[data-query]");if(b){e.preventDefault();e.stopImmediatePropagation();query.value=b.dataset.query;runSearch();}},true);
- controls();
+ // Keep the local exam bank supplementary; the homepage is now worldwide web search.
  fetch("exam-index.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Exam index could not be loaded");return r.json();}).then(data=>{bank=(Array.isArray(data.questions)?data.questions:[]).concat(readAcademyLocalExams());fillFilters();if(caption)caption.textContent=bank.length+" question records loaded, including "+readAcademyLocalExams().length+" Academy tutor questions stored in this browser. Sample records are labelled clearly.";}).catch(()=>{if(caption)caption.textContent="The examination index could not be loaded. Refresh the page or contact the Academy administrator.";list.innerHTML='<div class="empty-state"><h3>Examination index unavailable</h3><p>Please refresh ATLAS and try again.</p></div>';});
  window.__ATLAS_EXAM_SEARCH__={search:runSearch,get questionCount(){return bank.length;}};
 })();
