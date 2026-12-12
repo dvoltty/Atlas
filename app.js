@@ -338,7 +338,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
    }
   });
-  const syncViewport=()=>{if(desktopQuery.matches){document.body.classList.remove("rail-open");document.body.style.overflow=document.body.dataset.railPreviousOverflow||"";rail?.setAttribute("aria-hidden","false");}else{document.body.classList.remove("rail-expanded");rail?.setAttribute("aria-hidden",document.body.classList.contains("rail-open")?"false":"true");}};
+  const syncViewport=()=>{if(desktopQuery.matches){document.body.classList.remove("rail-open");document.body.style.overflow=document.body.dataset.railPreviousOverflow||"";rail?.setAttribute("aria-hidden","false");let pref=false;try{pref=localStorage.getItem("atlas_sidebar_expanded")==="1";}catch{}setExpanded(pref);}else{document.body.classList.remove("rail-expanded");rail?.setAttribute("aria-hidden",document.body.classList.contains("rail-open")?"false":"true");}};
   desktopQuery.addEventListener?.("change",syncViewport);syncViewport();
   document.getElementById("railThemeFocus")?.addEventListener("click",()=>{select?.focus();select?.click();});
 // Voice input uses the browser speech-recognition capability when available.
