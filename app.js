@@ -47,7 +47,29 @@ document.querySelectorAll("[data-open-ai]").forEach(btn=>btn.addEventListener("c
 $("#atlasAiClose")?.addEventListener("click",closeAtlasAi);
 $("#atlasAiOverlay")?.addEventListener("click",e=>{if(e.target.id==="atlasAiOverlay")closeAtlasAi();});
 const atlasAiHistory=[];
-function addAtlasAiMessage(role,content,extra=""){const box=$("#atlasAiMessages");box.querySelector(".atlas-ai-welcome")?.remove();const node=document.createElement("div");node.className="atlas-ai-message "+role+(extra?" "+extra:"");node.textContent=content;box.appendChild(node);box.scrollTop=box.scrollHeight;return node;}
+
+function atlasMarkdownInline(value){
+ let s=String(value??"").replace(/\\r/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ s=s.replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/__(.+?)__/gs,"<strong>$1</strong>");
+ s=s.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
+ return s;
+}
+function atlasMarkdownHtml(markdown){
+ const lines=String(markdown??"").replace(/\r/g,"").split("\n"),out=[];let paragraph=[],list=null;
+ const flushP=()=>{if(paragraph.length){out.push("<p>"+paragraph.map(atlasMarkdownInline).join("<br>")+"</p>");paragraph=[];}};
+ const closeList=()=>{if(list){out.push("</"+list+">");list=null;}};
+ for(const raw of lines){const line=raw.trim();if(!line){flushP();closeList();continue;}
+ const heading=line.match(/^(#{1,6})\s+(.+)$/);if(heading){flushP();closeList();const n=heading[1].length;out.push("<h"+n+">"+atlasMarkdownInline(heading[2])+"</h"+n+">");continue;}
+ const bullet=line.match(/^[-*+]\s+(.+)$/),number=line.match(/^\d+[.)]\s+(.+)$/);
+ if(bullet||number){flushP();const type=bullet?"ul":"ol";if(list!==type){closeList();list=type;out.push("<"+list+">");}out.push("<li>"+atlasMarkdownInline((bullet||number)[1])+"</li>");continue;}
+ if(/^---+$/.test(line)){flushP();closeList();out.push("<hr>");continue;}
+ closeList();paragraph.push(line);
+ }
+ flushP();closeList();return out.join("");
+}
+
+function addAtlasAiMessage(role,content,extra=""){const box=$("#atlasAiMessages");box.querySelector(".atlas-ai-welcome")?.remove();const node=document.createElement("div");node.className="atlas-ai-message "+role+(extra?" "+extra:"");if(role==="assistant"){node.classList.add("atlas-markdown");node.innerHTML=atlasMarkdownHtml(content);}else{node.textContent=content;}box.appendChild(node);box.scrollTop=box.scrollHeight;return node;}
 async function sendAtlasAi(message){const prompt="Use the live examination web results and education-blog sources supplied with this search. Provide deeper analysis, distinguish confirmed details from uncertainty, and cite the supplied source URLs as clickable Markdown links. Never invent a source or claim a past paper is official unless the source verifies it. "+String(message||"").trim();if(!prompt)return;const send=$("#atlasAiSend"),input=$("#atlasAiInput");addAtlasAiMessage("user",prompt);input.value="";send.disabled=true;send.querySelector("span").textContent="Thinking";const loading=addAtlasAiMessage("assistant","ATLAS INTELLIGENCE is analysing your request…","loading");try{const response=await fetch("https://concord-ai-api.dvoltty.workers.dev/api/atlas/intelligence",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,searchQuery:currentQuery||$("#query").value.trim(),context:(window.__ATLAS_EXAM_SEARCH_CONTEXT__||lastSearchContext),history:atlasAiHistory})});const data=await response.json();if(!response.ok)throw Error(data.error||"ATLAS INTELLIGENCE could not complete this request.");loading.remove();addAtlasAiMessage("assistant",data.answer||"No answer was returned.");atlasAiHistory.push({role:"user",content:prompt},{role:"assistant",content:data.answer||""});if(atlasAiHistory.length>12)atlasAiHistory.splice(0,atlasAiHistory.length-12);}catch(error){loading.remove();addAtlasAiMessage("assistant",error.message+" Please try again in a moment.","error");}finally{send.disabled=false;send.querySelector("span").textContent="Send";input.focus();}}
 $("#atlasAiForm")?.addEventListener("submit",e=>{e.preventDefault();sendAtlasAi($("#atlasAiInput").value);});
 document.querySelectorAll("[data-ai-prompt]").forEach(btn=>btn.addEventListener("click",()=>sendAtlasAi(btn.dataset.aiPrompt)));
