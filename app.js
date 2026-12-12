@@ -214,6 +214,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  const toggle=$("#dimaNetworkToggle"),panel=$("#dimaNetworkPanel");if(!toggle||!panel)return;
  const setOpen=open=>{panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));};
  toggle.addEventListener("click",()=>setOpen(panel.hidden));
+ $("#dimaNetworkNav")?.addEventListener("click",e=>{e.preventDefault();setOpen(true);});
  $("#dimaNetworkClose")?.addEventListener("click",()=>setOpen(false));
  document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);});
