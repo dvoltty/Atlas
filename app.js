@@ -324,10 +324,9 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
    const tooltip=()=>{const r=item.getBoundingClientRect();item.style.setProperty("--rail-tooltip-top",Math.round(r.top+r.height/2)+"px");};
    item.addEventListener("pointerenter",tooltip);item.addEventListener("focus",tooltip);
   });
-  document.querySelector("[data-atlas-dashboard]")?.addEventListener("click",()=>document.getElementById("atlasDashboardOpen")?.click());
   document.querySelector("[data-atlas-logout]")?.addEventListener("click",()=>document.getElementById("atlasLogout")?.click());
   const signout=document.querySelector("[data-atlas-logout]"),dashboardLink=document.querySelector("[data-atlas-dashboard]"),userMenu=document.getElementById("atlasUserMenu");
-  const syncAccountLinks=()=>{const signedIn=!!userMenu&&!userMenu.hidden;if(signout)signout.hidden=!signedIn;if(dashboardLink)dashboardLink.hidden=!(signedIn&&document.getElementById("atlasDashboard"));};
+  const syncAccountLinks=()=>{const signedIn=!!userMenu&&!userMenu.hidden;if(signout)signout.hidden=!signedIn;if(dashboardLink)dashboardLink.hidden=false;};
   syncAccountLinks();if(userMenu&&window.MutationObserver)new MutationObserver(syncAccountLinks).observe(userMenu,{attributes:true,attributeFilter:["hidden"]});
   document.addEventListener("keydown",event=>{
    if(event.key==="Escape"&&document.body.classList.contains("rail-open"))closeRail(true);
