@@ -174,8 +174,8 @@ handleAtlasOAuthReturn().then(loadAtlasUser);
  if(expr&&out){
   let value="",justEvaluated=false;
   function solve(input){
-   const tokens=input.match(/(?:\\d+\\.?\\d*|\\.\\d+)|(?:sin|cos|tan|sqrt|log|ln|abs|pi|e)|[()+\\-*/%^]/g)||[];
-   if(tokens.join("")!==input.replace(/\\s/g,""))throw Error("Invalid expression");
+   const tokens=input.match(/\d+\.?\d*|\.\d+|sin|cos|tan|sqrt|log|ln|abs|pi|e|\+|-|\*|\/|%|\^|\(|\)/g)||[];
+   if(tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid expression");
    let i=0;const angle=localStorage.getItem("atlas_calc_angle")||"DEG";
    function factor(){
     const t=tokens[i++];
@@ -190,7 +190,7 @@ handleAtlasOAuthReturn().then(loadAtlasUser);
      if(t==="log"){if(x<=0)throw Error("Logarithm needs a positive number");return Math.log10(x);}
      if(t==="ln"){if(x<=0)throw Error("Natural log needs a positive number");return Math.log(x);}return Math.abs(x);
     }
-    if(t===undefined||!/^(?:\\d+\\.?\\d*|\\.\\d+)$/.test(t))throw Error("Number expected");return Number(t);
+    if(t===undefined||!/^(?:\d+\.?\d*|\.\d+)$/.test(t))throw Error("Number expected");return Number(t);
    }
    function power(){let v=factor();if(tokens[i]==="^"){i++;v=Math.pow(v,power());}return v;}
    function multiply(){let v=power();while(["*","/","%"].includes(tokens[i])){const op=tokens[i++],b=power();if((op==="/"||op==="%")&&b===0)throw Error("Cannot divide by zero");v=op==="*"?v*b:op==="/"?v/b:v%b;}return v;}
