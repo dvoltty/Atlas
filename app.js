@@ -174,11 +174,26 @@ handleAtlasOAuthReturn().then(loadAtlasUser);
  if(expr&&out){
   let value="",justEvaluated=false;
   function solve(input){
-   const tokens=input.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/%]/g)||[];
-   if(tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid expression");
-   let i=0;
-   function factor(){const t=tokens[i++];if(t==="+")return factor();if(t==="-")return -factor();if(t==="("){const v=addition();if(tokens[i++]!==")")throw Error("Missing bracket");return v;}if(t===undefined||!/^\d*\.?\d+$/.test(t))throw Error("Number expected");return Number(t);}
-   function multiply(){let v=factor();while(["*","/","%"].includes(tokens[i])){const op=tokens[i++],b=factor();if((op==="/"||op==="%")&&b===0)throw Error("Cannot divide by zero");v=op==="*"?v*b:op==="/"?v/b:v%b;}return v;}
+   const tokens=input.match(/(?:\\d+\\.?\\d*|\\.\\d+)|(?:sin|cos|tan|sqrt|log|ln|abs|pi|e)|[()+\\-*/%^]/g)||[];
+   if(tokens.join("")!==input.replace(/\\s/g,""))throw Error("Invalid expression");
+   let i=0;const angle=localStorage.getItem("atlas_calc_angle")||"DEG";
+   function factor(){
+    const t=tokens[i++];
+    if(t==="+")return factor();if(t==="-")return -factor();
+    if(t==="("){const v=addition();if(tokens[i++]!==")")throw Error("Missing bracket");return v;}
+    if(t==="pi")return Math.PI;if(t==="e")return Math.E;
+    if(["sin","cos","tan","sqrt","log","ln","abs"].includes(t)){
+     if(tokens[i++]!=="(")throw Error("Function needs parentheses");const x=addition();if(tokens[i++]!==")")throw Error("Missing bracket");
+     const a=angle==="DEG"?x*Math.PI/180:x;
+     if(t==="sin")return Math.sin(a);if(t==="cos")return Math.cos(a);if(t==="tan")return Math.tan(a);
+     if(t==="sqrt"){if(x<0)throw Error("Square root needs a non-negative number");return Math.sqrt(x);}
+     if(t==="log"){if(x<=0)throw Error("Logarithm needs a positive number");return Math.log10(x);}
+     if(t==="ln"){if(x<=0)throw Error("Natural log needs a positive number");return Math.log(x);}return Math.abs(x);
+    }
+    if(t===undefined||!/^(?:\\d+\\.?\\d*|\\.\\d+)$/.test(t))throw Error("Number expected");return Number(t);
+   }
+   function power(){let v=factor();if(tokens[i]==="^"){i++;v=Math.pow(v,power());}return v;}
+   function multiply(){let v=power();while(["*","/","%"].includes(tokens[i])){const op=tokens[i++],b=power();if((op==="/"||op==="%")&&b===0)throw Error("Cannot divide by zero");v=op==="*"?v*b:op==="/"?v/b:v%b;}return v;}
    function addition(){let v=multiply();while(["+","-"].includes(tokens[i])){const op=tokens[i++],b=multiply();v=op==="+"?v+b:v-b;}return v;}
    const answer=addition();if(i!==tokens.length||!Number.isFinite(answer))throw Error("Invalid expression");return Number(answer.toPrecision(12));
   }
