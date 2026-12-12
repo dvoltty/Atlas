@@ -32,3 +32,18 @@ body.atlas-exam-only .atlas-answer p{margin:7px 0 0;line-height:1.65}
 body.atlas-exam-only .atlas-question-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,.16);font-size:10px;color:var(--muted,#aab7cf)}
 body.atlas-exam-only .atlas-question-foot a{color:#82b5ff}
 @media(max-width:640px){body.atlas-exam-only .atlas-exam-filters{display:grid;grid-template-columns:1fr 1fr}body.atlas-exam-only .atlas-exam-filters label:first-child{grid-column:1/-1}body.atlas-exam-only .atlas-question-card{padding:16px}body.atlas-exam-only .atlas-question-foot{flex-direction:column}}
+
+
+.atlas-live-search-results{margin-top:24px}
+.atlas-live-loading,.atlas-web-error,.atlas-web-empty{padding:16px;border-radius:12px;background:rgba(120,140,180,.08);color:var(--muted,#aab7cf);font-size:13px}
+.atlas-web-section{margin:22px 0}
+.atlas-web-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,.22);font-size:11px;font-weight:800;letter-spacing:.13em}
+.atlas-web-heading small{font-size:11px;letter-spacing:0;font-weight:500;color:var(--muted,#aab7cf)}
+.atlas-web-result{padding:15px 2px;border-bottom:1px solid rgba(148,163,184,.16)}
+.atlas-web-result h3{margin:0 0 7px;font-size:16px;line-height:1.4}
+.atlas-web-result h3 a{color:var(--link,#82b5ff);text-decoration:none}
+.atlas-web-result h3 a:hover{text-decoration:underline}
+.atlas-web-result p{margin:0 0 8px;font-size:13px;line-height:1.65;color:var(--text,#d7deeb)}
+.atlas-web-meta{font-size:11px;color:var(--muted,#aab7cf)}
+.atlas-web-meta a{color:var(--link,#82b5ff);text-decoration:none}
+.atlas-blog-section{margin-top:30px}
