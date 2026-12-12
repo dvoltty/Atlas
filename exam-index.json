@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "academy": "DE’ Immaculate Model Academy",
+  "academyUrl": "https://dvoltty.github.io/-DE-Immaculate-Model-Academy/",
+  "notice": "These records are sample questions from the Academy site's current seed question bank. They are not verified official JAMB past-paper questions. Add institution-approved and licensed exam papers to expand this index.",
+  "questions": [
+    {
+      "id": "academy-jamb-math-2026-01",
+      "exam": "JAMB",
+      "year": 2026,
+      "subject": "Mathematics",
+      "question": "Solve for x: 2x² - 7x + 3 = 0",
+      "options": [
+        "x = 3 or 1/2",
+        "x = -3 or 1/2",
+        "x = 3 or -1/2",
+        "x = 2 or 3"
+      ],
+      "answer": 0,
+      "explanation": "Factorising (2x - 1)(x - 3) = 0 gives x = 1/2 or x = 3.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-english-2026-01",
+      "exam": "JAMB",
+      "year": 2026,
+      "subject": "Use of English",
+      "question": "Neither the principal nor the teachers _____ aware of the sudden inspection.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "has been"
+      ],
+      "answer": 1,
+      "explanation": "By the rule of proximity in concord, the verb agrees with the nearer plural noun 'teachers'.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-physics-2025-01",
+      "exam": "JAMB",
+      "year": 2025,
+      "subject": "Physics",
+      "question": "A body of mass 5 kg accelerates at 4 m/s². Calculate the net force acting on it.",
+      "options": [
+        "9 N",
+        "1.25 N",
+        "20 N",
+        "40 N"
+      ],
+      "answer": 2,
+      "explanation": "F = m × a = 5 kg × 4 m/s² = 20 N.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-chemistry-2025-01",
+      "exam": "JAMB",
+      "year": 2025,
+      "subject": "Chemistry",
+      "question": "What is the oxidation number of Chromium in K₂Cr₂O₇?",
+      "options": [
+        "+3",
+        "+6",
+        "+7",
+        "+2"
+      ],
+      "answer": 1,
+      "explanation": "2(+1) + 2x + 7(-2) = 0, so 2x - 12 = 0 and x = +6.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-biology-2024-01",
+      "exam": "JAMB",
+      "year": 2024,
+      "subject": "Biology",
+      "question": "Which organelle is responsible for cellular respiration and ATP synthesis?",
+      "options": [
+        "Ribosome",
+        "Golgi apparatus",
+        "Mitochondrion",
+        "Lysosome"
+      ],
+      "answer": 2,
+      "explanation": "Mitochondria are the main site of aerobic cellular respiration.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-economics-2024-01",
+      "exam": "JAMB",
+      "year": 2024,
+      "subject": "Economics",
+      "question": "When the price elasticity of demand is greater than 1, demand is said to be:",
+      "options": [
+        "Inelastic",
+        "Unitary",
+        "Elastic",
+        "Perfectly inelastic"
+      ],
+      "answer": 2,
+      "explanation": "PED greater than 1 indicates an elastic response in quantity demanded.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-government-2023-01",
+      "exam": "JAMB",
+      "year": 2023,
+      "subject": "Government",
+      "question": "The Clifford Constitution of 1922 introduced which major milestone in Nigeria?",
+      "options": [
+        "Regionalism",
+        "Elective Principle",
+        "Federalism",
+        "Universal Adult Suffrage"
+      ],
+      "answer": 1,
+      "explanation": "The 1922 Clifford Constitution introduced the elective principle in Lagos and Calabar.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-literature-2023-01",
+      "exam": "JAMB",
+      "year": 2023,
+      "subject": "Literature in English",
+      "question": "A poem of fourteen lines with a specific rhyme scheme is called a:",
+      "options": [
+        "Ballad",
+        "Sonnet",
+        "Ode",
+        "Elegy"
+      ],
+      "answer": 1,
+      "explanation": "A sonnet is a fourteen-line poem, typically with a structured rhyme scheme.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-accounting-2022-01",
+      "exam": "JAMB",
+      "year": 2022,
+      "subject": "Financial Accounting",
+      "question": "Which of the following is a real account?",
+      "options": [
+        "Salaries Account",
+        "Debtors Account",
+        "Machinery Account",
+        "Rent Received Account"
+      ],
+      "answer": 2,
+      "explanation": "Real accounts relate to assets such as land, buildings and machinery.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    },
+    {
+      "id": "academy-jamb-crs-2022-01",
+      "exam": "JAMB",
+      "year": 2022,
+      "subject": "CRS / IRS",
+      "question": "Who succeeded Moses as the leader of the Israelites into the Promised Land?",
+      "options": [
+        "Caleb",
+        "Aaron",
+        "Joshua",
+        "Gideon"
+      ],
+      "answer": 2,
+      "explanation": "Joshua son of Nun led the Israelites into Canaan.",
+      "source": "DE’ Immaculate Model Academy question-bank sample",
+      "status": "sample"
+    }
+  ]
+}
