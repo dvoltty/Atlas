@@ -315,3 +315,25 @@ button,a,input,select,textarea{max-width:100%}
 }
 
 @media(max-width:1279px){.atlas-rail .rail-brand .rail-brand-name{display:block}}
+
+/* ATLAS sidebar scrollbar polish — keep native scrolling, remove the visible gutter. */
+.atlas-rail,
+.atlas-rail .rail-scroll {
+  background-color: transparent;
+}
+.atlas-rail .rail-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+  scrollbar-gutter: auto !important;
+}
+.atlas-rail .rail-scroll::-webkit-scrollbar,
+.atlas-rail .rail-scroll::-webkit-scrollbar-track,
+.atlas-rail .rail-scroll::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
