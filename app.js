@@ -110,3 +110,42 @@ $("#atlasLogout")?.addEventListener("click",async()=>{const token=sessionStorage
 handleAtlasOAuthReturn().then(loadAtlasUser);
 
 (()=>{const input=document.getElementById("dimaNetworkSearch"),cards=[...document.querySelectorAll("[data-network-card]")];if(!input)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=!!q&&!card.dataset.search.includes(q)})});})();
+
+/* ATLAS everyday tools: calculator, currency converter, unit and percentage tools. */
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const expr=byId("atlasCalcExpression"),out=byId("atlasCalcResult");
+ if(expr&&out){
+  let value="",justEvaluated=false;
+  function solve(input){
+   const tokens=input.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/%]/g)||[];
+   if(tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid expression");
+   let i=0;
+   function factor(){const t=tokens[i++];if(t==="+")return factor();if(t==="-")return -factor();if(t==="("){const v=addition();if(tokens[i++]!==")")throw Error("Missing bracket");return v;}if(t===undefined||!/^\d*\.?\d+$/.test(t))throw Error("Number expected");return Number(t);}
+   function multiply(){let v=factor();while(["*","/","%"].includes(tokens[i])){const op=tokens[i++],b=factor();if((op==="/"||op==="%")&&b===0)throw Error("Cannot divide by zero");v=op==="*"?v*b:op==="/"?v/b:v%b;}return v;}
+   function addition(){let v=multiply();while(["+","-"].includes(tokens[i])){const op=tokens[i++],b=multiply();v=op==="+"?v+b:v-b;}return v;}
+   const answer=addition();if(i!==tokens.length||!Number.isFinite(answer))throw Error("Invalid expression");return Number(answer.toPrecision(12));
+  }
+  function paint(){expr.textContent=value||"Ready";try{out.textContent=value?solve(value).toLocaleString("en-US",{maximumFractionDigits:10}):"0";}catch{out.textContent=value?"…":"0";}}
+  document.querySelectorAll("[data-tool-key]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.toolKey;if(k==="clear"){value="";justEvaluated=false;}else if(k==="delete"){value=value.slice(0,-1);justEvaluated=false;}else if(k==="="){try{value=String(solve(value));justEvaluated=true;}catch{out.textContent="Check expression";return;}}else{if(justEvaluated&&!/[+\-*/%)]/.test(k))value="";justEvaluated=false;if(/[+\-*/%]/.test(k)&&/[+\-*/%]$/.test(value))value=value.slice(0,-1);if(k==="."&&!/\d*\.\d*$/.test(value.split(/[+\-*/%()]/).pop()))value+=".";else if(k!==".")value+=k;}paint();}));
+  paint();
+ }
+ const unitSets={
+  length:{mm:0.001,cm:0.01,m:1,km:1000,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344},
+  mass:{mg:0.000001,g:0.001,kg:1,t:1000,oz:0.028349523125,lb:0.45359237},
+  temperature:{C:1,F:1,K:1}
+ };
+ const unitLabels={mm:"Millimetres (mm)",cm:"Centimetres (cm)",m:"Metres (m)",km:"Kilometres (km)",in:"Inches (in)",ft:"Feet (ft)",yd:"Yards (yd)",mi:"Miles (mi)",mg:"Milligrams (mg)",g:"Grams (g)",kg:"Kilograms (kg)",t:"Metric tonnes (t)",oz:"Ounces (oz)",lb:"Pounds (lb)",C:"Celsius (°C)",F:"Fahrenheit (°F)",K:"Kelvin (K)"};
+ const type=byId("atlasUnitType"),from=byId("atlasUnitFrom"),to=byId("atlasUnitTo"),unitValue=byId("atlasUnitValue"),unitOut=byId("atlasUnitResult");
+ function fillUnits(){if(!type||!from||!to)return;const keys=Object.keys(unitSets[type.value]);const options=keys.map(k=>'<option value="'+k+'">'+unitLabels[k]+'</option>').join("");from.innerHTML=options;to.innerHTML=options;to.value=keys[type.value==="length"?2:type.value==="mass"?2:1];convertUnit();}
+ function convertUnit(){if(!unitOut)return;const n=Number(unitValue.value),a=from.value,b=to.value;if(!Number.isFinite(n)){unitOut.textContent="Enter a valid value";return;}let v;if(type.value==="temperature"){const c=a==="C"?n:a==="F"?(n-32)*5/9:n-273.15;v=b==="C"?c:b==="F"?c*9/5+32:c+273.15;}else v=n*unitSets[type.value][a]/unitSets[type.value][b];unitOut.textContent=v.toLocaleString("en-US",{maximumFractionDigits:8})+" "+b;}
+ if(type){type.addEventListener("change",fillUnits);[unitValue,from,to].forEach(el=>el.addEventListener("input",convertUnit));[from,to].forEach(el=>el.addEventListener("change",convertUnit));byId("atlasUnitSwap").addEventListener("click",()=>{const x=from.value;from.value=to.value;to.value=x;convertUnit();});fillUnits();}
+ const pctRate=byId("atlasPercentRate"),pctAmount=byId("atlasPercentAmount"),pctResult=byId("atlasPercentResult"),pctNote=byId("atlasPercentNote");
+ function percent(){if(!pctResult)return;const p=Number(pctRate.value),n=Number(pctAmount.value);if(!Number.isFinite(p)||!Number.isFinite(n)){pctResult.textContent="Enter valid values";return;}pctResult.textContent=(p*n/100).toLocaleString("en-US",{maximumFractionDigits:8});pctNote.textContent=p+"% of "+n.toLocaleString("en-US");}
+ [pctRate,pctAmount].forEach(el=>el?.addEventListener("input",percent));percent();
+ const amount=byId("atlasCurrencyAmount"),base=byId("atlasCurrencyFrom"),quote=byId("atlasCurrencyTo"),currencyResult=byId("atlasCurrencyResult"),currencyRate=byId("atlasCurrencyRate"),convertBtn=byId("atlasCurrencyConvert");
+ const rateCache=new Map();
+ async function ratesFor(code){if(rateCache.has(code))return rateCache.get(code);let data;try{const res=await fetch("https://api.exchangerate.fun/latest?base="+encodeURIComponent(code));if(!res.ok)throw Error("rate source unavailable");data=await res.json();if(!data.rates)throw Error("invalid rate response");}catch(first){const res=await fetch("https://open.er-api.com/v6/latest/"+encodeURIComponent(code));if(!res.ok)throw first;data=await res.json();data.rates=data.rates||data.conversion_rates;if(!data.rates)throw first;}rateCache.set(code,data);return data;}
+ async function convertCurrency(){const n=Number(amount.value),a=base.value,b=quote.value;if(!Number.isFinite(n)||n<0){currencyResult.textContent="Enter a valid amount";return;}convertBtn.disabled=true;currencyResult.textContent="Loading rate…";currencyRate.textContent="Connecting to reference-rate provider.";try{const data=await ratesFor(a),rate=Number(data.rates[b]);if(!Number.isFinite(rate))throw Error("This currency pair is not currently supported.");currencyResult.textContent=(n*rate).toLocaleString("en-US",{maximumFractionDigits:4})+" "+b;currencyRate.textContent="1 "+a+" = "+rate.toLocaleString("en-US",{maximumFractionDigits:6})+" "+b+" · "+(data.date||data.time_last_update_utc||"latest available rate");}catch(e){currencyResult.textContent="Rate unavailable";currencyRate.textContent=e.message+" Please try again later.";}finally{convertBtn.disabled=false;}}
+ convertBtn?.addEventListener("click",convertCurrency);byId("atlasCurrencySwap")?.addEventListener("click",()=>{const x=base.value;base.value=quote.value;quote.value=x;convertCurrency();});amount?.addEventListener("keydown",e=>{if(e.key==="Enter")convertCurrency();});
+})();
