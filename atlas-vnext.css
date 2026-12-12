@@ -304,7 +304,7 @@ button,a,input,select,textarea{max-width:100%}
 @media(min-width:1081px){
  body{padding-left:var(--atlas-rail-collapsed)}
  body.rail-expanded{padding-left:var(--atlas-rail-expanded)}
- .atlas-rail{transform:none!important;max-width:var(--atlas-rail-expanded);overflow:hidden}
+ .atlas-rail{transform:none!important;max-width:var(--atlas-rail-expanded);overflow:visible}
  .rail-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
  .rail-bottom{flex:0 0 auto}
  .rail-scrim{display:none!important}
@@ -313,3 +313,5 @@ button,a,input,select,textarea{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  .atlas-rail,.rail-scrim,.topbar.atlas-vnext-header{transition:none!important}
 }
+
+@media(max-width:1080px){.atlas-rail .rail-brand .rail-brand-name{display:block}}
