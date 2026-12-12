@@ -327,7 +327,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
   document.querySelector("[data-atlas-dashboard]")?.addEventListener("click",()=>document.getElementById("atlasDashboardOpen")?.click());
   document.querySelector("[data-atlas-logout]")?.addEventListener("click",()=>document.getElementById("atlasLogout")?.click());
   const signout=document.querySelector("[data-atlas-logout]"),dashboardLink=document.querySelector("[data-atlas-dashboard]"),userMenu=document.getElementById("atlasUserMenu");
-  const syncAccountLinks=()=>{const signedIn=!!userMenu&&!userMenu.hidden;if(signout)signout.hidden=!signedIn;if(dashboardLink)dashboardLink.hidden=!document.getElementById("atlasDashboard");};
+  const syncAccountLinks=()=>{const signedIn=!!userMenu&&!userMenu.hidden;if(signout)signout.hidden=!signedIn;if(dashboardLink)dashboardLink.hidden=!(signedIn&&document.getElementById("atlasDashboard"));};
   syncAccountLinks();if(userMenu&&window.MutationObserver)new MutationObserver(syncAccountLinks).observe(userMenu,{attributes:true,attributeFilter:["hidden"]});
   document.addEventListener("keydown",event=>{
    if(event.key==="Escape"&&document.body.classList.contains("rail-open"))closeRail(true);
