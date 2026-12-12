@@ -67,7 +67,7 @@ function renderItem(w){const title=clean(w.title||"Untitled scholarly work"),aut
 function showEmpty(title,desc){resultsList.innerHTML='<div class="empty-state"><div class="empty-symbol">⌕</div><h3>'+clean(title)+'</h3><p>'+clean(desc)+'</p></div>';}
 async function search(reset=true){
  if(reset){cursor=0;lastCount=0;lastSearchContext=[];resultsList.innerHTML='<div class="result-skeleton"></div><div class="result-skeleton"></div><div class="result-skeleton"></div>';const recent=JSON.parse(localStorage.getItem("atlas_recent_searches")||"[]");localStorage.setItem("atlas_recent_searches",JSON.stringify([currentQuery,...recent.filter(x=>x!==currentQuery)].slice(0,7)));}
- const q=currentQuery;if(!q)return;
+ const q=currentQuery;if(!q)return;if(window.__atlasHybridMode==="dima"||window.__atlasHybridMode==="web")return;
  $("#resultCaption").textContent='Searching scholarly works for “'+q+'”…';$("#loadMoreWrap").hidden=true;
  const exact=$("#exactPhrase")?.value.trim(),author=$("#authorFilter")?.value.trim(),fromYear=$("#fromYear")?.value.trim(),toYear=$("#toYear")?.value.trim(),sort=$("#atlasSort")?.value||"relevance_score:desc",openOnly=$("#openAccessOnly")?.checked;
  const queryParts=[exact?'"'+exact+'"':q].filter(Boolean);
@@ -238,7 +238,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  ["DIMA MAIL (Preview)","Preview of the planned DIMA email workspace.","https://dvoltty.github.io/dimamail/","MAIL"]
  ];
  tabs.forEach(tab=>tab.addEventListener("click",()=>{
-  mode=tab.dataset.searchMode;
+  mode=tab.dataset.searchMode;window.__atlasHybridMode=mode;
   tabs.forEach(t=>t.classList.toggle("active",t===tab));
   if(note)note.textContent=mode==="academic"?"Search scholarly articles, books, dissertations and authors.":mode==="dima"?"Search across DIMA platforms, services and learning destinations.":mode==="web"?"Continue your query on Google Web Search in a new tab.":"Search scholarly literature and discover relevant DIMA platforms. Choose Web search to continue on Google.";
  }));
@@ -248,7 +248,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
   if(mode==="web"){
    e.preventDefault();
    const q=document.getElementById("query").value.trim();
-   if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q)," _blank","noopener");
+   if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener");
   }
   if(mode==="dima"){
    e.preventDefault();
