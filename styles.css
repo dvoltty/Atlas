@@ -121,3 +121,24 @@ body{overflow-x:hidden}
 .privacy-links a{color:#3155a4;text-decoration:none}
 .privacy-links a:hover{text-decoration:underline}
 @media(max-width:520px){.privacy-gate{padding:10px}.privacy-card{max-height:calc(100vh - 20px);border-radius:12px}.privacy-top{padding:17px 19px}.privacy-content{padding:22px 20px}.privacy-content h1{font-size:23px}.privacy-content p,.privacy-content li{font-size:12px}.privacy-actions{display:grid;grid-template-columns:1fr}.privacy-actions button{width:100%}}
+
+/* Resource directory: gentle, accessible icon motion */
+.resource-icon-motion{animation:resourceFloat 3.8s ease-in-out infinite;transform-origin:50% 55%}
+.resource-card:nth-child(2n) .resource-icon-motion{animation-delay:.45s}
+.resource-card:nth-child(3n) .resource-icon-motion{animation-delay:.9s}
+@keyframes resourceFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-4deg)}}
+.other-resources{margin-top:42px;padding-top:30px;border-top:1px solid #edf0f5}
+.other-resources-heading{margin-bottom:18px}
+.other-resources-heading h3{font-size:22px;letter-spacing:-.04em;margin:8px 0 5px}
+.other-resources-heading p{font-size:12px;color:var(--muted);margin:0}
+.other-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.other-resource-card{display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid #e9edf5;border-radius:14px;background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.other-resource-card:hover{transform:translateY(-4px);border-color:#cbd6ff;box-shadow:0 13px 28px #213a7410}
+.other-resource-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#eff3ff;color:var(--blue);font-size:19px;animation:resourceFloat 4.2s ease-in-out infinite}
+.other-resource-card:nth-child(3n) .other-resource-icon{animation-delay:.7s}
+.other-resource-card b,.other-resource-card small{display:block}
+.other-resource-card b{font-size:12px}
+.other-resource-card small{font-size:10px;color:#7b879b;margin-top:4px;line-height:1.45}
+.other-resource-card>i{font-style:normal;margin-left:auto;color:#8792a5}
+@media(max-width:650px){.other-resource-grid{grid-template-columns:1fr}.other-resource-card{padding:13px}}
+@media(prefers-reduced-motion:reduce){.resource-icon-motion,.other-resource-icon{animation:none!important}}
