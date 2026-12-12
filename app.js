@@ -287,7 +287,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  applyTheme(localStorage.getItem("atlas_theme")||"royal");select?.addEventListener("change",()=>applyTheme(select.value));
  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(localStorage.getItem("atlas_theme")==="system")applyTheme("system");});
   const rail=document.getElementById("atlasRail"),collapse=document.getElementById("railCollapse"),scrim=document.getElementById("railScrim");
-  const desktopQuery=matchMedia("(min-width: 901px)");
+  const desktopQuery=matchMedia("(min-width: 1081px)");
   const setExpanded=expanded=>{
    document.body.classList.toggle("rail-expanded",!!expanded);
    if(collapse){collapse.setAttribute("aria-expanded",String(!!expanded));collapse.setAttribute("aria-label",expanded?"Collapse sidebar":"Expand sidebar");collapse.title=expanded?"Collapse sidebar":"Expand sidebar";collapse.querySelector(".rail-collapse-icon").textContent=expanded?"‹":"›";}
@@ -338,7 +338,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
    }
   });
-  const syncViewport=()=>{if(desktopQuery.matches){document.body.classList.remove("rail-open");document.body.style.overflow=document.body.dataset.railPreviousOverflow||"";rail?.setAttribute("aria-hidden","false");let pref=false;try{pref=localStorage.getItem("atlas_sidebar_expanded")==="1";}catch{}setExpanded(pref);}else{document.body.classList.remove("rail-expanded");rail?.setAttribute("aria-hidden",document.body.classList.contains("rail-open")?"false":"true");}};
+  const syncViewport=()=>{const mobileButton=document.getElementById("mobileRailOpen");if(desktopQuery.matches){document.body.classList.remove("rail-open");document.body.style.overflow=document.body.dataset.railPreviousOverflow||"";rail?.setAttribute("aria-hidden","false");mobileButton?.setAttribute("aria-expanded","false");let pref=false;try{pref=localStorage.getItem("atlas_sidebar_expanded")==="1";}catch{}setExpanded(pref);}else{document.body.classList.remove("rail-expanded");rail?.setAttribute("aria-hidden",document.body.classList.contains("rail-open")?"false":"true");mobileButton?.setAttribute("aria-expanded",String(document.body.classList.contains("rail-open")));}};
   desktopQuery.addEventListener?.("change",syncViewport);syncViewport();
   document.getElementById("railThemeFocus")?.addEventListener("click",()=>{select?.focus();select?.click();});
 // Voice input uses the browser speech-recognition capability when available.
