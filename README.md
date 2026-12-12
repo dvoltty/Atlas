@@ -26,3 +26,7 @@ This is a static GitHub Pages site. In repository settings, enable Pages from th
 3. Add Cloudflare Worker + database for curated submissions, moderation and saved resources.
 4. Add student accounts, bookmarks and personalised collections with appropriate authentication.
 5. Add advanced search across multiple academic indexes and source-quality indicators.
+
+
+## Central account sign-in
+ATLAS delegates account creation and login to DIMA ONE. The browser uses OAuth 2.0 Authorization Code with PKCE (S256); the callback exchanges the one-time code with the DIMA ONE auth Worker and displays the verified student profile. Access tokens are held in session storage for the current browser tab. Sign out revokes the ATLAS session token.
