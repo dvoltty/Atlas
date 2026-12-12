@@ -25,6 +25,7 @@
    const extra=document.createElement("div");extra.className="rail-vnext-extra";extra.innerHTML='<div class="side-label">ACCOUNT & SETTINGS</div><button class="rail-link" type="button" data-auth-open="login"><span>◉</span><b>Account</b></button><button class="rail-link" type="button" id="railSettingsShortcut"><span>⚙</span><b>Settings</b></button>';
    nav.appendChild(extra);
    extra.querySelector("#railSettingsShortcut")?.addEventListener("click",()=>document.getElementById("railThemeFocus")?.click());
+   extra.querySelector("[data-auth-open]")?.addEventListener("click",e=>{e.preventDefault();document.querySelector('#authActions [data-auth-open="login"]')?.click();});
   }
   rail.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("rail-open")));
  }
