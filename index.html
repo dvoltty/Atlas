@@ -9,6 +9,38 @@
 <link rel="preconnect" href="https://api.openalex.org"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="privacy-gate" id="privacyGate" hidden>
+  <section class="privacy-card" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="privacy-top"><span class="privacy-language">en</span><span class="privacy-brand"><span class="brand-mark">A</span> ATLAS</span></div>
+    <div class="privacy-content">
+      <div class="privacy-signin">Sign in to your DIMA ONE account</div>
+      <h1 id="privacyTitle">Before you continue to ATLAS</h1>
+      <p>We use essential browser storage and similar technologies to keep ATLAS working, protect your account and remember your privacy choice.</p>
+      <ul>
+        <li>Keep your sign-in session secure and help prevent unauthorised access.</li>
+        <li>Remember your privacy and language preferences.</li>
+        <li>Maintain the reliability and security of ATLAS services.</li>
+      </ul>
+      <p>If you choose <strong>Accept all</strong>, you also allow optional usage measurement and product-improvement technologies, where these are enabled.</p>
+      <p>If you choose <strong>Reject optional</strong>, optional measurement technologies will remain off. Essential storage needed for sign-in and security will still operate.</p>
+      <p>ATLAS does not use this choice to enable personalised advertising. You can review your choice later in privacy settings.</p>
+      <div class="privacy-more" id="privacyMore" hidden>
+        <h2>More privacy options</h2>
+        <label class="privacy-option"><span><strong>Essential storage</strong><small>Required for secure sign-in, session handling and remembering your choice.</small></span><input type="checkbox" checked disabled></label>
+        <label class="privacy-option"><span><strong>Usage measurement</strong><small>Allows anonymous usage statistics to help us understand and improve ATLAS, if analytics are enabled.</small></span><input id="analyticsConsent" type="checkbox"></label>
+        <p class="privacy-footnote">Your choice is saved in this browser. You can change it by clearing your saved site privacy choice and choosing again.</p>
+      </div>
+      <div class="privacy-actions">
+        <button class="privacy-secondary" id="privacyMoreBtn" type="button">More options</button>
+        <button class="privacy-secondary" id="privacyReject" type="button">Reject optional</button>
+        <button class="privacy-primary" id="privacyAccept" type="button">Accept all</button>
+      </div>
+      <button class="privacy-continue" id="privacyContinue" type="button" hidden>Continue to sign in <span>→</span></button>
+      <p class="privacy-links"><a href="https://policies.google.com/privacy?hl=en-NG" target="_blank" rel="noopener">Privacy information</a><span>·</span><a href="https://policies.google.com/terms?hl=en-NG" target="_blank" rel="noopener">Terms</a></p>
+    </div>
+  </section>
+</div>
+
 <header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions" id="authActions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><div class="atlas-user" id="atlasUserMenu" hidden><span class="atlas-avatar" id="atlasUserInitial">A</span><span class="atlas-user-name" id="atlasUserName">Student</span><button id="atlasLogout" type="button">Sign out</button></div><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
 <main>
 <section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p>
