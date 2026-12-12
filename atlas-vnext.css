@@ -89,3 +89,22 @@ body{overflow-x:hidden}
  .atlas-network-entry{padding:28px 16px!important}
 }
 @media(prefers-reduced-motion:reduce){.atlas-vnext-brand .brand-mark{animation:none}.atlas-nav-group.is-open>.atlas-nav-menu{animation:none}}
+
+/* Tablet and compact-laptop navigation: preserve the full menu in the same slide-out rail. */
+@media(max-width:1080px){
+ body{padding-left:0!important}
+ .atlas-primary-nav{display:none!important}
+ .atlas-vnext-header .mobile-rail-open{display:block!important}
+ .atlas-rail{transform:translateX(-105%);width:250px;align-items:stretch;padding:15px 14px;transition:transform .25s;z-index:125}
+ .atlas-rail .rail-brand{justify-content:flex-start;padding-left:9px}
+ .atlas-rail .rail-brand>span:last-child,.atlas-rail .rail-link b{display:inline}
+ .atlas-rail .rail-link{justify-content:flex-start;padding:0 12px}
+ .atlas-rail .rail-collapse{display:none}
+ .rail-open .atlas-rail{transform:translateX(0)}
+ .rail-scrim{position:fixed;inset:0;z-index:120;background:#020817a8}
+ .rail-open .rail-scrim{display:block}
+}
+@media(min-width:1081px) and (max-width:1439px){
+ .atlas-nav-trigger{font-size:10px;padding-inline:5px}
+ .atlas-vnext-header .theme-control select{max-width:82px}
+}
