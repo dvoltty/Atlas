@@ -71,9 +71,9 @@ async function search(reset=true){
  let authorId="";
  if(author){
   const authorResponse=await fetch("https://api.openalex.org/authors?search="+encodeURIComponent(author)+"&per-page=1");
-  if(!authorResponse.ok)throw new Error("Could not resolve the author name. Please try again.");
+  if(!authorResponse.ok){showEmpty("Author search unavailable","Could not resolve the author name right now. Please try again.");return;}
   const authorData=await authorResponse.json();authorId=authorData.results?.[0]?.id?.split("/").pop()||"";
-  if(!authorId)throw new Error("No matching author was found. Check the spelling or use a broader author name.");
+  if(!authorId){showEmpty("No matching author found","Check the spelling or try a broader author name.");return;}
  }
  const filters=[];
  if(authorId)filters.push("authorships.author.id:"+authorId);
