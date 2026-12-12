@@ -18,20 +18,6 @@
  function categoryMatches(category){return activeCategory==="all"||category===activeCategory;}
  search?.addEventListener("input",filterPlatforms);
  filters.forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.networkFilter;filters.forEach(x=>x.classList.toggle("active",x===btn));filterPlatforms();}));
- const collapseRail=document.getElementById("railCollapse");
- if(localStorage.getItem("atlas_rail_expanded")==="true"){document.body.classList.add("rail-expanded");if(collapseRail){collapseRail.textContent="›";collapseRail.setAttribute("aria-expanded","true");}}
- collapseRail?.addEventListener("click",()=>localStorage.setItem("atlas_rail_expanded",String(document.body.classList.contains("rail-expanded"))));
- const rail=document.getElementById("atlasRail");
- if(rail){
-  const nav=rail.querySelector(".rail-links");
-  if(nav&&!nav.querySelector('[data-vnext-nav="account"]')){
-   const extra=document.createElement("div");extra.className="rail-vnext-extra";extra.innerHTML='<div class="side-label">ACCOUNT & SETTINGS</div><button class="rail-link" type="button" data-auth-open="login"><span>◉</span><b>Account</b></button><button class="rail-link" type="button" id="railSettingsShortcut"><span>⚙</span><b>Settings</b></button>';
-   nav.appendChild(extra);
-   extra.querySelector("#railSettingsShortcut")?.addEventListener("click",()=>document.getElementById("railThemeFocus")?.click());
-   extra.querySelector("[data-auth-open]")?.addEventListener("click",e=>{e.preventDefault();document.querySelector('#authActions [data-auth-open="login"]')?.click();});
-  }
-  rail.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("rail-open")));
- }
  const progress=document.createElement("div");progress.className="atlas-vnext-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
  let ticking=false;function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";ticking=false;}
  window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});updateProgress();
