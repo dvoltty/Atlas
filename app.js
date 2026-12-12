@@ -67,8 +67,16 @@ async function search(reset=true){
  const q=currentQuery;if(!q)return;
  $("#resultCaption").textContent='Searching scholarly works for “'+q+'”…';$("#loadMoreWrap").hidden=true;
  const exact=$("#exactPhrase")?.value.trim(),author=$("#authorFilter")?.value.trim(),fromYear=$("#fromYear")?.value.trim(),toYear=$("#toYear")?.value.trim(),sort=$("#atlasSort")?.value||"relevance_score:desc",openOnly=$("#openAccessOnly")?.checked;
- const queryParts=[exact?'"'+exact+'"':q,author?author:""].filter(Boolean);
+ const queryParts=[exact?'"'+exact+'"':q].filter(Boolean);
+ let authorId="";
+ if(author){
+  const authorResponse=await fetch("https://api.openalex.org/authors?search="+encodeURIComponent(author)+"&per-page=1");
+  if(!authorResponse.ok)throw new Error("Could not resolve the author name. Please try again.");
+  const authorData=await authorResponse.json();authorId=authorData.results?.[0]?.id?.split("/").pop()||"";
+  if(!authorId)throw new Error("No matching author was found. Check the spelling or use a broader author name.");
+ }
  const filters=[];
+ if(authorId)filters.push("authorships.author.id:"+authorId);
  if(currentFilter!=="all")filters.push("type:"+(currentFilter==="thesis"?"dissertation":currentFilter));
  if(fromYear&&/^\d{4}$/.test(fromYear))filters.push("from_publication_date:"+fromYear+"-01-01");
  if(toYear&&/^\d{4}$/.test(toYear))filters.push("to_publication_date:"+toYear+"-12-31");
