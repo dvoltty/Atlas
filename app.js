@@ -19,15 +19,16 @@ const atlasServiceGroups=[
  ["DIMA Intelligence","AI assistant","Notebook","Search","Lens","Scholar","Books","Trends","Alerts","Finance"],
  ["DIMA Maps & Travel","Maps","Earth","My Maps","Street View","Travel"],
  ["DIMA Media","Video","Music","Kids","Creator Studio","Photos","News","Arts & Culture"],
- ["DIMA Device & Utilities","Browser","Remote Desktop","App Store","Books","Games","Files","Keyboard","Translate","Authenticator","Password Manager","Wallet","Home","Fit","Family","Find Hub","Wellbeing","Safety","Recorder"],
+ ["DIMA Device & Utilities","Calculator","Currency converter","Unit converter","Percentage calculator","Calendar","World clock","Browser","Remote Desktop","App Store","Books","Games","Files","Keyboard","Translate","Authenticator","Password Manager","Wallet","Home","Fit","Family","Find Hub","Wellbeing","Safety","Recorder"],
  ["DIMA Publishing & Learning","Blogger","Sites","Classroom","Tasks","Keep","Vids"]
 ];
 function showComingSoon(){const overlay=$("#comingOverlay");if(overlay){overlay.hidden=false;document.body.style.overflow="hidden";}}
 function hideComingSoon(){const overlay=$("#comingOverlay");if(overlay){overlay.hidden=true;document.body.style.overflow="";}}
 function renderAtlasServices(){
  const list=$("#atlasAppsList");if(!list)return;
- list.innerHTML=atlasServiceGroups.map(([group,...items],index)=>'<section class="apps-group"><h3>'+clean(group)+'</h3><div class="apps-group-grid">'+items.map((item,n)=>'<button type="button" class="apps-service" data-service="'+clean(item)+'"><span class="apps-service-icon">'+clean(item.charAt(0))+'</span><span>'+clean(item)+'</span><small>Coming soon</small></button>').join("")+'</div></section>').join("");
- list.querySelectorAll("[data-service]").forEach(btn=>btn.addEventListener("click",showComingSoon));
+ const ready=new Set(["Calculator","Currency converter","Unit converter","Percentage calculator"]);
+ list.innerHTML=atlasServiceGroups.map(([group,...items])=>'<section class="apps-group"><h3>'+clean(group)+'</h3><div class="apps-group-grid">'+items.map(item=>'<button type="button" class="apps-service" data-service="'+clean(item)+'"><span class="apps-service-icon">'+clean(item.charAt(0))+'</span><span>'+clean(item)+'</span><small>'+(ready.has(item)?"Available now":"Coming soon")+'</small></button>').join("")+'</div></section>').join("");
+ list.querySelectorAll("[data-service]").forEach(btn=>btn.addEventListener("click",()=>{if(ready.has(btn.dataset.service)){hideComingSoon();document.getElementById("tools")?.scrollIntoView({behavior:"smooth",block:"start"});}else showComingSoon();}));
 }
 (()=>{
  const toggle=$("#atlasAppsToggle"),panel=$("#atlasAppsPanel");
