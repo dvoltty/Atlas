@@ -47,3 +47,15 @@ body.atlas-exam-only .atlas-question-foot a{color:#82b5ff}
 .atlas-web-meta{font-size:11px;color:var(--muted,#aab7cf)}
 .atlas-web-meta a{color:var(--link,#82b5ff);text-decoration:none}
 .atlas-blog-section{margin-top:30px}
+
+/* ATLAS AI chat Markdown rendering */
+.atlas-ai-message.atlas-markdown{line-height:1.7;overflow-wrap:anywhere}
+.atlas-ai-message.atlas-markdown p{margin:.35rem 0 .8rem}
+.atlas-ai-message.atlas-markdown h1,.atlas-ai-message.atlas-markdown h2,.atlas-ai-message.atlas-markdown h3,.atlas-ai-message.atlas-markdown h4{font-weight:750;line-height:1.3;margin:.85rem 0 .4rem;color:inherit}
+.atlas-ai-message.atlas-markdown h1{font-size:1.25rem}.atlas-ai-message.atlas-markdown h2{font-size:1.15rem}.atlas-ai-message.atlas-markdown h3,.atlas-ai-message.atlas-markdown h4{font-size:1.05rem}
+.atlas-ai-message.atlas-markdown strong{font-weight:800;color:inherit}
+.atlas-ai-message.atlas-markdown ul,.atlas-ai-message.atlas-markdown ol{margin:.35rem 0 .8rem;padding-left:1.5rem}
+.atlas-ai-message.atlas-markdown li{margin:.2rem 0}
+.atlas-ai-message.atlas-markdown a{color:var(--accent,#80b7ff);text-decoration:underline;text-underline-offset:2px}
+.atlas-ai-message.atlas-markdown code{padding:.1rem .3rem;border-radius:4px;background:rgba(127,127,127,.18);font-size:.92em}
+.atlas-ai-message.atlas-markdown hr{border:0;border-top:1px solid rgba(127,127,127,.3);margin:.7rem 0}
