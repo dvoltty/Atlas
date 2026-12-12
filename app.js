@@ -12,3 +12,41 @@ document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".quick-card[data-search]").forEach(b=>b.addEventListener("click",()=>{$("#query").value=b.dataset.search;$("#searchForm").requestSubmit();}));
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;if(currentQuery)search();}));
 $("#fromYear").addEventListener("change",()=>{if(currentQuery)search();});$("#loadMore").addEventListener("click",()=>search(false));
+/* Premium interactions: reveal-on-scroll and account panel preview */
+(()=>{
+ const overlay=document.querySelector("#authOverlay");
+ if(!overlay)return;
+ const loginForm=document.querySelector("#loginForm"),signupForm=document.querySelector("#signupForm");
+ const title=document.querySelector("#authTitle"),subtitle=document.querySelector("#authSubtitle");
+ const feedback=document.querySelector("#authFeedback"),switcher=document.querySelector("#authSwitch");
+ let activeMode="login";
+ function setMode(mode){
+  activeMode=mode;feedback.textContent="";
+  const signup=mode==="signup";
+  loginForm.hidden=signup;signupForm.hidden=!signup;
+  title.textContent=signup?"Create your account":"Welcome back";
+  subtitle.textContent=signup?"Build your personal academic space.":"Continue your journey of discovery.";
+  document.querySelectorAll("[data-auth-tab]").forEach(tab=>tab.classList.toggle("active",tab.dataset.authTab===mode));
+  switcher.innerHTML=signup?'Already have an account? <button type="button" data-auth-open="login">Log in</button>':'New to ATLAS? <button type="button" data-auth-open="signup">Create an account</button>';
+  switcher.querySelector("button").addEventListener("click",()=>setMode(signup?"login":"signup"));
+ }
+ function open(mode){setMode(mode);overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+ function close(){overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+ document.querySelectorAll("[data-auth-open]").forEach(btn=>btn.addEventListener("click",()=>open(btn.dataset.authOpen)));
+ document.querySelectorAll("[data-auth-tab]").forEach(btn=>btn.addEventListener("click",()=>setMode(btn.dataset.authTab)));
+ document.querySelector("#authClose").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("is-open"))close();});
+ overlay.querySelectorAll(".password-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+  const input=btn.parentElement.querySelector("input");const reveal=input.type==="password";input.type=reveal?"text":"password";btn.textContent=reveal?"Hide":"Show";
+ }));
+ loginForm.addEventListener("submit",e=>{e.preventDefault();feedback.textContent="The login interface is ready. Secure account authentication still needs its backend connection.";});
+ signupForm.addEventListener("submit",e=>{e.preventDefault();feedback.textContent="Your form is valid. Account creation is not active yet; secure registration and email verification need backend setup.";});
+ document.querySelector("#forgotPassword").addEventListener("click",()=>{feedback.textContent="Password recovery will be available after secure account services are connected.";});
+})();
+(()=>{
+ const items=document.querySelectorAll(".reveal");
+ if(!("IntersectionObserver" in window)){items.forEach(el=>el.classList.add("is-visible"));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.08});
+ items.forEach(el=>observer.observe(el));
+})();
