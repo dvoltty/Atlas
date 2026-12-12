@@ -44,10 +44,15 @@
   </section>
 </div>
 
-<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions" id="authActions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><div class="atlas-user" id="atlasUserMenu" hidden><span class="atlas-avatar" id="atlasUserInitial">A</span><span class="atlas-user-name" id="atlasUserName">Student</span><button id="atlasLogout" type="button">Sign out</button></div><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
+<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions" id="authActions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><div class="atlas-user" id="atlasUserMenu" hidden><span class="atlas-avatar" id="atlasUserInitial">A</span><span class="atlas-user-name" id="atlasUserName">Student</span><button id="atlasLogout" type="button">Sign out</button></div><button class="atlas-apps-toggle" id="atlasAppsToggle" type="button" aria-expanded="false" aria-controls="atlasAppsPanel" aria-label="Open ATLAS services"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></button><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
+<aside class="atlas-apps-panel" id="atlasAppsPanel" aria-label="ATLAS services" hidden>
+ <div class="apps-panel-head"><div><b>ATLAS by DIMA</b><small>One ecosystem. Many possibilities.</small></div><button id="atlasAppsClose" type="button" aria-label="Close services">×</button></div>
+ <div class="apps-panel-body" id="atlasAppsList"></div>
+ <div class="apps-panel-foot">Services are planned for future releases. Select any item to see its availability.</div>
+</aside>
 <main>
 <section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p>
-<form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search a topic, paper, subject or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button></form>
+<form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search a topic, paper, subject or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button><button class="ai-mode-trigger" id="aiModeTrigger" type="button"><span class="ai-spark">✦</span> AI Mode</button></form>
 <div class="search-options"><span>Explore:</span><button data-query="artificial intelligence in education">AI in education</button><button data-query="climate change">Climate change</button><button data-query="entrepreneurship">Entrepreneurship</button><button data-query="public health">Public health</button></div>
 <div class="hero-note"><span>✦</span> Search scholarly works from open academic indexes. Access availability varies by publisher.</div>
 </section>
@@ -62,6 +67,7 @@
 <div class="filter-row"><button class="filter active" data-filter="all">All works</button><button class="filter" data-filter="article">Articles</button><button class="filter" data-filter="book">Books</button><button class="filter" data-filter="thesis">Theses</button><label class="year-filter">From year <input id="fromYear" type="number" min="1900" max="2100" placeholder="e.g. 2020"></label></div>
 <div id="resultsList" class="results-list"><div class="empty-state"><div class="empty-symbol">⌕</div><h3>Your next discovery starts here</h3><p>Enter a topic above to search scholarly literature from OpenAlex.</p></div></div>
 <div id="loadMoreWrap" class="load-more-wrap" hidden><button id="loadMore" class="secondary-button">Load more results</button></div>
+<div class="ai-mode-promo"><span class="ai-mode-mark">✦</span><div><b>Need an explanation or deeper analysis?</b><p>AI Mode by ATLAS, powered by CONCORD AI, is planned for research explanations, summaries and guided analysis.</p></div><button type="button" class="ai-mode-promo-btn" data-ai-coming>Explore AI Mode ↗</button></div>
 </section>
 <section class="resource-section reveal" id="resources"><div class="section-heading"><div><div class="eyebrow">LEARNING LIBRARY</div><h2>Resources for every stage</h2><p>Go directly to trusted platforms and discover materials for your studies.</p></div></div>
 <div class="resource-grid">
@@ -127,6 +133,7 @@
   </section>
 </div>
 
+<div class="coming-overlay" id="comingOverlay" hidden><section class="coming-card" role="dialog" aria-modal="true" aria-labelledby="comingTitle"><button type="button" id="comingClose" class="coming-close" aria-label="Close">×</button><span class="coming-icon">✦</span><div class="eyebrow">ATLAS INTELLIGENCE</div><h2 id="comingTitle">AI Mode is coming soon</h2><p>Meet <strong>AI Mode by ATLAS</strong>, planned with CONCORD AI to help explain topics, analyse research, summarise materials and guide your learning.</p><div class="coming-tags"><span>Explain</span><span>Analyse</span><span>Summarise</span><span>Research assistance</span></div><small>We’re preparing this experience. AI answers are not available yet.</small><button type="button" id="comingDone" class="auth-submit">Got it</button></section></div>
 <footer><a class="brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a><p>Academic discovery for curious minds.</p><small>© <span id="year"></span> ATLAS. Always check the original source for access, accuracy and usage rights.</small></footer>
 <script src="app.js"></script>
 </body></html>
