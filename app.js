@@ -1,4 +1,10 @@
 const $=s=>document.querySelector(s);const resultsList=$("#resultsList");let currentQuery="",currentFilter="all",cursor=0,lastCount=0;
+const DIMA_ONE_API="https://dima-one-auth.dvoltty.workers.dev",DIMA_ONE_URL="https://dvoltty.github.io/dimaone/",ATLAS_CLIENT_ID="atlas-web",ATLAS_REDIRECT="https://dvoltty.github.io/Atlas/";
+function randomB64Url(size=32){const b=new Uint8Array(size);crypto.getRandomValues(b);return btoa(String.fromCharCode(...b)).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");}
+async function startDimaOneAuth(mode){const verifier=randomB64Url(48),state=randomB64Url(32),digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");sessionStorage.setItem("atlas_pkce_verifier",verifier);sessionStorage.setItem("atlas_oauth_state",state);const p=new URLSearchParams({screen:mode,client_id:ATLAS_CLIENT_ID,redirect_uri:ATLAS_REDIRECT,state,code_challenge:challenge,code_challenge_method:"S256"});location.assign(DIMA_ONE_URL+"?"+p.toString());}
+function renderAtlasUser(user){const actions=$("#authActions"),menu=$("#atlasUserMenu");if(!actions||!menu)return;if(user){actions.hidden=true;menu.hidden=false;$("#atlasUserName").textContent=user.name||user.fullName||user.email;$("#atlasUserInitial").textContent=(user.name||user.fullName||user.email||"A").trim().charAt(0).toUpperCase();}else{actions.hidden=false;menu.hidden=true;}}
+async function loadAtlasUser(){const token=sessionStorage.getItem("atlas_access_token");if(!token){renderAtlasUser(null);return;}try{const r=await fetch(DIMA_ONE_API+"/api/me",{headers:{Authorization:"Bearer "+token}});if(!r.ok)throw Error("Session expired");const d=await r.json();renderAtlasUser(d.user);}catch{sessionStorage.removeItem("atlas_access_token");sessionStorage.removeItem("atlas_user");renderAtlasUser(null);}}
+async function handleAtlasOAuthReturn(){const p=new URLSearchParams(location.search),code=p.get("code"),returnedState=p.get("state");if(!code&&!p.get("error"))return;if(p.get("error")){alert("DIMA ONE sign-in was not completed: "+p.get("error"));history.replaceState({},document.title,location.pathname+location.hash);return;}const expected=sessionStorage.getItem("atlas_oauth_state"),verifier=sessionStorage.getItem("atlas_pkce_verifier");if(!expected||!verifier||returnedState!==expected){alert("The sign-in security check failed. Please try again.");history.replaceState({},document.title,location.pathname+location.hash);return;}try{const r=await fetch(DIMA_ONE_API+"/oauth/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({client_id:ATLAS_CLIENT_ID,redirect_uri:ATLAS_REDIRECT,code,code_verifier:verifier})});const d=await r.json();if(!r.ok)throw Error(d.error||"Could not complete sign-in.");sessionStorage.setItem("atlas_access_token",d.access_token);sessionStorage.setItem("atlas_user",JSON.stringify(d.user));sessionStorage.removeItem("atlas_oauth_state");sessionStorage.removeItem("atlas_pkce_verifier");history.replaceState({},document.title,location.pathname+location.hash);renderAtlasUser(d.user);}catch(e){alert(e.message);history.replaceState({},document.title,location.pathname+location.hash);}}
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>document.querySelector(".topbar").classList.toggle("nav-open"));
 function clean(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -30,7 +36,7 @@ $("#fromYear").addEventListener("change",()=>{if(currentQuery)search();});$("#lo
   switcher.innerHTML=signup?'Already have an account? <button type="button" data-auth-open="login">Log in</button>':'New to ATLAS? <button type="button" data-auth-open="signup">Create an account</button>';
   switcher.querySelector("button").addEventListener("click",()=>setMode(signup?"login":"signup"));
  }
- function open(mode){setMode(mode);overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+ function open(mode){startDimaOneAuth(mode);}
  function close(){overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
  document.querySelectorAll("[data-auth-open]").forEach(btn=>btn.addEventListener("click",()=>open(btn.dataset.authOpen)));
  document.querySelectorAll("[data-auth-tab]").forEach(btn=>btn.addEventListener("click",()=>setMode(btn.dataset.authTab)));
@@ -40,9 +46,9 @@ $("#fromYear").addEventListener("change",()=>{if(currentQuery)search();});$("#lo
  overlay.querySelectorAll(".password-toggle").forEach(btn=>btn.addEventListener("click",()=>{
   const input=btn.parentElement.querySelector("input");const reveal=input.type==="password";input.type=reveal?"text":"password";btn.textContent=reveal?"Hide":"Show";
  }));
- loginForm.addEventListener("submit",e=>{e.preventDefault();feedback.textContent="The login interface is ready. Secure account authentication still needs its backend connection.";});
- signupForm.addEventListener("submit",e=>{e.preventDefault();feedback.textContent="Your form is valid. Account creation is not active yet; secure registration and email verification need backend setup.";});
- document.querySelector("#forgotPassword").addEventListener("click",()=>{feedback.textContent="Password recovery will be available after secure account services are connected.";});
+ loginForm.addEventListener("submit",e=>{e.preventDefault();startDimaOneAuth("login");});
+ signupForm.addEventListener("submit",e=>{e.preventDefault();startDimaOneAuth("signup");});
+ document.querySelector("#forgotPassword").addEventListener("click",()=>{startDimaOneAuth("login");});
 })();
 (()=>{
  const items=document.querySelectorAll(".reveal");
@@ -50,3 +56,6 @@ $("#fromYear").addEventListener("change",()=>{if(currentQuery)search();});$("#lo
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.08});
  items.forEach(el=>observer.observe(el));
 })();
+
+$("#atlasLogout")?.addEventListener("click",async()=>{const token=sessionStorage.getItem("atlas_access_token");if(token){try{await fetch(DIMA_ONE_API+"/api/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch{}}sessionStorage.removeItem("atlas_access_token");sessionStorage.removeItem("atlas_user");renderAtlasUser(null);});
+handleAtlasOAuthReturn().then(loadAtlasUser);
