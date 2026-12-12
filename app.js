@@ -59,7 +59,7 @@ $("#comingClose")?.addEventListener("click",hideComingSoon);
 $("#comingDone")?.addEventListener("click",hideComingSoon);
 $("#comingOverlay")?.addEventListener("click",e=>{if(e.target.id==="comingOverlay")hideComingSoon();});
 
-$("#menuToggle").addEventListener("click",()=>document.querySelector(".topbar").classList.toggle("nav-open"));
+$("#menuToggle")?.addEventListener("click",()=>document.querySelector(".topbar")?.classList.toggle("nav-open"));
 function clean(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function abstractText(inv){if(!inv)return "";const words=[];for(const [word,positions] of Object.entries(inv))for(const p of positions)words[p]=word;return words.filter(Boolean).join(" ");}
 function kind(w){const t=(w.type||"").toLowerCase();if(t.includes("book"))return "book";if(t.includes("thesis")||t.includes("dissertation"))return "thesis";return "article";}
