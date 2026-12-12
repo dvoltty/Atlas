@@ -56,17 +56,34 @@ function atlasMarkdownInline(value){
  return s;
 }
 function atlasMarkdownHtml(markdown){
- const lines=String(markdown??"").replace(/\r/g,"").split("\n"),out=[];let paragraph=[],list=null;
+ const lines=String(markdown??"").replace(/\\r/g,"").split("\\n"),out=[];
+ let paragraph=[],list=null,quote=[];
  const flushP=()=>{if(paragraph.length){out.push("<p>"+paragraph.map(atlasMarkdownInline).join("<br>")+"</p>");paragraph=[];}};
  const closeList=()=>{if(list){out.push("</"+list+">");list=null;}};
- for(const raw of lines){const line=raw.trim();if(!line){flushP();closeList();continue;}
- const heading=line.match(/^(#{1,6})\s+(.+)$/);if(heading){flushP();closeList();const n=heading[1].length;out.push("<h"+n+">"+atlasMarkdownInline(heading[2])+"</h"+n+">");continue;}
- const bullet=line.match(/^[-*+]\s+(.+)$/),number=line.match(/^\d+[.)]\s+(.+)$/);
- if(bullet||number){flushP();const type=bullet?"ul":"ol";if(list!==type){closeList();list=type;out.push("<"+list+">");}out.push("<li>"+atlasMarkdownInline((bullet||number)[1])+"</li>");continue;}
- if(/^---+$/.test(line)){flushP();closeList();out.push("<hr>");continue;}
- closeList();paragraph.push(line);
+ const flushQuote=()=>{if(quote.length){out.push("<blockquote>"+quote.map(x=>"<p>"+atlasMarkdownInline(x)+"</p>").join("")+"</blockquote>");quote=[];}};
+ const cells=line=>{let s=line.trim();if(s.startsWith("|"))s=s.slice(1);if(s.endsWith("|"))s=s.slice(0,-1);return s.split(/(?<!\\\\)\\|/).map(x=>x.trim().replace(/\\\\\\|/g,"|"));};
+ const isTableRule=line=>/^\\|?\\s*:?-{3,}:?\\s*(?:\\|\\s*:?-{3,}:?\\s*)+\\|?$/.test(line.trim());
+ const renderTable=(header,rows)=>{const heads=cells(header);out.push("<div class=\"atlas-table-wrap\"><table><thead><tr>"+heads.map(x=>"<th>"+atlasMarkdownInline(x)+"</th>").join("")+"</tr></thead><tbody>");for(const row of rows){const values=cells(row);out.push("<tr>"+heads.map((_,i)=>"<td>"+atlasMarkdownInline(values[i]||"")+"</td>").join("")+"</tr>");}out.push("</tbody></table></div>");};
+ let inCode=false,code=[];
+ const closeBlocks=()=>{flushP();closeList();flushQuote();};
+ for(let i=0;i<lines.length;i++){
+  const raw=lines[i],line=raw.trim();
+  if(/^\\s*```/.test(raw)||/^\\s*~~~/.test(raw)){
+   if(!inCode){closeBlocks();inCode=true;code=[];}else{out.push("<pre><code>"+code.map(x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("\\n")+"</code></pre>");inCode=false;code=[];}continue;
+  }
+  if(inCode){code.push(raw);continue;}
+  if(!line){flushP();closeList();flushQuote();continue;}
+  if(i+1<lines.length&&line.includes("|")&&isTableRule(lines[i+1])){closeBlocks();const rows=[];i+=2;while(i<lines.length&&lines[i].trim()&&lines[i].includes("|")){rows.push(lines[i]);i++;}renderTable(raw,rows);i--;continue;}
+  if(/^\\|?\\s*:?-{3,}:?\\s*(?:\\|\\s*:?-{3,}:?\\s*)+\\|?$/.test(line)){closeBlocks();continue;}
+  const heading=line.match(/^(#{1,6})\\s+(.+)$/);if(heading){closeBlocks();const n=heading[1].length;out.push("<h"+n+">"+atlasMarkdownInline(heading[2])+"</h"+n+">");continue;}
+  const bullet=line.match(/^[-*+]\\s+(.+)$/),number=line.match(/^\\d+[.)]\\s+(.+)$/);
+  if(bullet||number){flushP();flushQuote();const type=bullet?"ul":"ol";if(list!==type){closeList();list=type;out.push("<"+list+">");}out.push("<li>"+atlasMarkdownInline((bullet||number)[1])+"</li>");continue;}
+  if(/^>\\s?/.test(line)){flushP();closeList();quote.push(line.replace(/^>\\s?/,""));continue;}else flushQuote();
+  if(/^---+$/.test(line)||/^\\*\\s*\\*\\s*\\*$/.test(line)){closeBlocks();out.push("<hr>");continue;}
+  closeList();paragraph.push(line);
  }
- flushP();closeList();return out.join("");
+ if(inCode)out.push("<pre><code>"+code.map(x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("\\n")+"</code></pre>");
+ closeBlocks();return out.join("");
 }
 
 function addAtlasAiMessage(role,content,extra=""){const box=$("#atlasAiMessages");box.querySelector(".atlas-ai-welcome")?.remove();const node=document.createElement("div");node.className="atlas-ai-message "+role+(extra?" "+extra:"");if(role==="assistant"){node.classList.add("atlas-markdown");node.innerHTML=atlasMarkdownHtml(content);}else{node.textContent=content;}box.appendChild(node);box.scrollTop=box.scrollHeight;return node;}
