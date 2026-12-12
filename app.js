@@ -197,6 +197,7 @@ handleAtlasOAuthReturn().then(loadAtlasUser);
    function addition(){let v=multiply();while(["+","-"].includes(tokens[i])){const op=tokens[i++],b=multiply();v=op==="+"?v+b:v-b;}return v;}
    const answer=addition();if(i!==tokens.length||!Number.isFinite(answer))throw Error("Invalid expression");return Number(answer.toPrecision(12));
   }
+  const angleButton=byId("atlasAngleToggle");if(angleButton){const paintAngle=()=>{const a=localStorage.getItem("atlas_calc_angle")||"DEG";angleButton.textContent="Angle: "+(a==="DEG"?"Degrees":"Radians");};paintAngle();angleButton.addEventListener("click",()=>{localStorage.setItem("atlas_calc_angle",(localStorage.getItem("atlas_calc_angle")||"DEG")==="DEG"?"RAD":"DEG");paintAngle();if(value)paint();});}
   function paint(){expr.textContent=value||"Ready";try{out.textContent=value?solve(value).toLocaleString("en-US",{maximumFractionDigits:10}):"0";}catch{out.textContent=value?"…":"0";}}
   document.querySelectorAll("[data-tool-key]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.toolKey;if(k==="clear"){value="";justEvaluated=false;}else if(k==="delete"){value=value.slice(0,-1);justEvaluated=false;}else if(k==="="){try{value=String(solve(value));justEvaluated=true;}catch{out.textContent="Check expression";return;}}else{if(justEvaluated&&!/[+\-*/%)]/.test(k))value="";justEvaluated=false;if(/[+\-*/%]/.test(k)&&/[+\-*/%]$/.test(value))value=value.slice(0,-1);if(k==="."&&!/\d*\.\d*$/.test(value.split(/[+\-*/%()]/).pop()))value+=".";else if(k!==".")value+=k;}paint();}));
   paint();
