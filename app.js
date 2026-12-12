@@ -108,3 +108,5 @@ $("#fromYear").addEventListener("change",()=>{if(currentQuery)search();});$("#lo
 
 $("#atlasLogout")?.addEventListener("click",async()=>{const token=sessionStorage.getItem("atlas_access_token");if(token){try{await fetch(DIMA_ONE_API+"/api/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch{}}sessionStorage.removeItem("atlas_access_token");sessionStorage.removeItem("atlas_user");renderAtlasUser(null);});
 handleAtlasOAuthReturn().then(loadAtlasUser);
+
+(()=>{const input=document.getElementById("dimaNetworkSearch"),cards=[...document.querySelectorAll("[data-network-card]")];if(!input)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=!!q&&!card.dataset.search.includes(q)})});})();
