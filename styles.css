@@ -79,3 +79,10 @@ body{overflow-x:hidden}
 .auth-footnote{font-size:9px;line-height:1.5;color:#a1aabd;text-align:center;margin-top:23px}
 @media(max-width:700px){.auth-actions{gap:6px}.auth-ghost,.auth-primary{padding:9px 10px;font-size:10px}.auth-dialog{display:block;width:min(460px,100%);max-height:calc(100vh - 24px);border-radius:19px}.auth-visual{display:none}.auth-panel{padding:48px 25px 25px;min-height:530px}.auth-tabs{margin-bottom:27px}.auth-form-wrap h2{font-size:27px}.ticker{margin-bottom:42px}.hero{padding-top:75px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+.atlas-user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;color:#26395e}
+.atlas-user[hidden]{display:none}
+.atlas-avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#eaf0ff;color:#315bea;font-weight:850}
+.atlas-user-name{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atlas-user button{border:1px solid #e1e7f2;background:#fff;border-radius:9px;padding:8px 10px;color:#53627c;font-size:10px;font-weight:750;cursor:pointer}
+@media(max-width:600px){.atlas-user{gap:6px}.atlas-user-name{max-width:75px}.atlas-user button{padding:7px 8px}}
