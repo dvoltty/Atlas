@@ -48,7 +48,7 @@
  function runSearch(){
   searchTerm=query.value.trim();if(!searchTerm&&activeExam==="all"&&activeSubject==="all"&&activeYear==="all"){list.innerHTML='<div class="empty-state"><div class="empty-symbol">⌕</div><h3>Search Academy examinations</h3><p>Enter a question, subject, topic, exam or year to search the indexed examination bank.</p></div>';if(caption)caption.textContent="Search only DE’ Immaculate Model Academy examination content.";return;}
   if(loadMore)loadMore.hidden=true;render(searchTerm);
-  try{const recent=JSON.parse(localStorage.getItem("atlas_recent_searches")||"[]");localStorage.setItem("atlas_recent_searches",JSON.stringify([searchTerm,...recent.filter(x=>x!==searchTerm)].filter(Boolean).slice(0,7));}catch{}
+  try{const recent=JSON.parse(localStorage.getItem("atlas_recent_searches")||"[]");localStorage.setItem("atlas_recent_searches",JSON.stringify([searchTerm,...recent.filter(x=>x!==searchTerm)].filter(Boolean).slice(0,7)));}catch{}
   document.querySelector("#results")?.scrollIntoView({behavior:"smooth",block:"start"});
  }
  form.addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();runSearch();},true);
