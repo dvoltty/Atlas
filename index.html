@@ -20,6 +20,22 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ATLAS by DIMA","url":"https://dvoltty.github.io/Atlas/","description":"ATLAS by DIMA is an intelligent academic search and discovery platform with ATLAS INTELLIGENCE AI Mode, advanced research search, study tools, learning resources and scholarship discovery.","publisher":{"@type":"Organization","name":"DIMA","url":"https://dvoltty.github.io/dimatr.ee/","sameAs":["https://dvoltty.github.io/-DE-Immaculate-Model-Academy/","https://dvoltty.github.io/DIMA-CAMPUS-/","https://dvoltty.github.io/ripple-by-dima/","https://dvoltty.github.io/concord-ai-by-dima/","https://dvoltty.github.io/dima-register/","https://dvoltty.github.io/dima-groom/","https://dvoltty.github.io/Atlas/","https://dvoltty.github.io/dimaone/","https://dvoltty.github.io/dimapay/","https://dvoltty.github.io/dimamail/"]}}</script>
 </head>
 <body>
+<aside class="atlas-rail" id="atlasRail" aria-label="ATLAS workspace navigation">
+  <a class="rail-brand" href="#search" aria-label="ATLAS home"><span class="dima-tree-mark">✺</span><span>ATLAS</span></a>
+  <button class="rail-collapse" id="railCollapse" type="button" aria-label="Collapse navigation" aria-expanded="true">‹</button>
+  <nav class="rail-links">
+    <a class="rail-link active" href="#search" title="Home"><span>⌂</span><b>Home</b></a>
+    <button class="rail-link" type="button" data-open-ai><span>✧</span><b>AI Mode</b></button>
+    <a class="rail-link" href="#results" title="Academic search"><span>⌕</span><b>Research</b></a>
+    <a class="rail-link" href="#tools" title="Tools"><span>⌘</span><b>Tools</b></a>
+    <button class="rail-link" type="button" id="calendarOpen"><span>▦</span><b>Calendar</b></button>
+    <a class="rail-link" href="#resources" title="Resources"><span>▤</span><b>Resources</b></a>
+    <a class="rail-link" href="#atlasNews" title="News"><span>◉</span><b>News</b></a>
+    <a class="rail-link" href="#opportunities" title="Opportunities"><span>✦</span><b>Opportunities</b></a>
+  </nav>
+  <div class="rail-bottom"><button class="rail-link" type="button" id="railThemeFocus"><span>◐</span><b>Appearance</b></button><a class="rail-link" href="#dima-network"><span>⌘</span><b>DIMA Network</b></a></div>
+</aside>
+<div class="rail-scrim" id="railScrim"></div>
 <div class="privacy-gate" id="privacyGate">
   <section class="privacy-card" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <div class="privacy-top"><span class="privacy-language">en</span><span class="privacy-brand"><span class="brand-mark">A</span> ATLAS</span></div>
@@ -55,7 +71,7 @@
   </section>
 </div>
 
-<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#atlasNews">News</a><a href="#dima-network" id="dimaNetworkNav">DIMA Network</a><a href="#tools">Tools</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions" id="authActions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><div class="atlas-user" id="atlasUserMenu" hidden><span class="atlas-avatar" id="atlasUserInitial">A</span><span class="atlas-user-name" id="atlasUserName">Student</span><button id="atlasDashboardOpen" type="button">Dashboard</button><button id="atlasLogout" type="button">Sign out</button></div><button class="network-toggle" id="dimaNetworkToggle" type="button" aria-expanded="false" aria-controls="dimaNetworkPanel"><span class="network-toggle-mark">D</span><span>DIMA Network</span></button><button class="atlas-apps-toggle" id="atlasAppsToggle" type="button" aria-expanded="false" aria-controls="atlasAppsPanel" aria-label="Open ATLAS services"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></button><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
+<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#atlasNews">News</a><a href="#dima-network" id="dimaNetworkNav">DIMA Network</a><a href="#tools">Tools</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions" id="authActions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><div class="atlas-user" id="atlasUserMenu" hidden><span class="atlas-avatar" id="atlasUserInitial">A</span><span class="atlas-user-name" id="atlasUserName">Student</span><button id="atlasDashboardOpen" type="button">Dashboard</button><button id="atlasLogout" type="button">Sign out</button></div><button class="network-toggle" id="dimaNetworkToggle" type="button" aria-expanded="false" aria-controls="dimaNetworkPanel"><span class="network-toggle-mark">D</span><span>DIMA Network</span></button><button class="atlas-apps-toggle" id="atlasAppsToggle" type="button" aria-expanded="false" aria-controls="atlasAppsPanel" aria-label="Open ATLAS services"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></button><div class="atlas-header-tools"><label class="theme-control" title="Choose appearance"><span>◐</span><select id="atlasTheme" aria-label="Choose theme"><option value="royal">Royal blue</option><option value="black">Pure black</option><option value="midnight">Midnight</option><option value="light">Light</option><option value="whiteblue">White &amp; blue</option><option value="system">System</option></select></label><button class="mobile-rail-open" id="mobileRailOpen" type="button" aria-label="Open navigation">☰</button></div><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
 <aside class="atlas-apps-panel" id="atlasAppsPanel" aria-label="ATLAS services" hidden>
  <div class="apps-panel-head"><div><b>ATLAS by DIMA</b><small>One ecosystem. Many possibilities.</small></div><button id="atlasAppsClose" type="button" aria-label="Close services">×</button></div>
  <div class="apps-panel-body" id="atlasAppsList"></div>
@@ -79,15 +95,17 @@
  <div class="network-panel-foot"><b>Shared identity:</b> DIMA ONE is designed to connect accounts across participating DIMA platforms. Individual platform features may have different availability.</div>
 </aside>
 <main>
-<section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p><div class="atlas-rotator" aria-live="polite"><span class="rotator-dot"></span><span id="atlasRotatingLine">Discover research that moves your ideas forward.</span></div>
-<form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search anything — a topic, question, paper or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button><button class="ai-mode-trigger" id="aiModeTrigger" type="button"><span class="ai-spark">✦</span> AI Mode</button></form>
+<section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Explore the world.<br><span>Think beyond limits.</span></h1><p class="hero-copy">Discover knowledge, research, ideas and opportunities — all from one intelligent workspace.</p><div class="atlas-rotator" aria-live="polite"><span class="rotator-dot"></span><span id="atlasRotatingLine">Discover research that moves your ideas forward.</span></div>
+<form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search anything — a topic, question, paper or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button><button class="voice-search" id="atlasVoiceSearch" type="button" aria-label="Start voice search" title="Voice search">🎙</button><button class="ai-mode-trigger" id="aiModeTrigger" type="button"><span class="ai-spark">✦</span> AI Mode</button></form>
 <div class="hybrid-search-tabs" role="group" aria-label="Choose search source">
 <button type="button" class="hybrid-tab active" data-search-mode="all">All sources</button>
 <button type="button" class="hybrid-tab" data-search-mode="academic">Academic</button>
 <button type="button" class="hybrid-tab" data-search-mode="dima">DIMA Network</button>
-<button type="button" class="hybrid-tab" data-search-mode="web">Web search ↗</button>
+<button type="button" class="hybrid-tab" data-search-mode="web">Web ↗</button><button type="button" class="hybrid-tab" data-search-mode="images">Images</button><button type="button" class="hybrid-tab" data-search-mode="videos">Videos</button><button type="button" class="hybrid-tab" data-search-mode="news">News</button><button type="button" class="hybrid-tab" data-search-mode="books">Books</button>
 </div>
-<div class="hybrid-search-note" id="hybridSearchNote">Search scholarly literature and discover relevant DIMA platforms. Choose Web search to continue on Google.</div>
+<div class="hybrid-search-note" id="hybridSearchNote">Explore scholarly literature and the DIMA ecosystem, or choose a search destination.</div>
+<div class="atlas-trending"><span>POPULAR DISCOVERIES</span><button type="button" data-query="generative AI research 2026">Generative AI</button><button type="button" data-query="renewable energy innovation">Renewable energy</button><button type="button" data-query="African entrepreneurship">African startups</button><button type="button" data-query="public health research">Public health</button></div>
+<div class="atlas-recent" id="atlasRecentStrip" hidden><span>RECENT</span><div id="atlasRecentItems"></div><button id="clearAtlasRecent" type="button">Clear</button></div>
 <div class="search-options"><span>Explore:</span><button data-query="artificial intelligence in education">AI in education</button><button data-query="climate change">Climate change</button><button data-query="entrepreneurship">Entrepreneurship</button><button data-query="public health">Public health</button><button type="button" class="advanced-open" id="advancedSearchToggle" aria-expanded="false">Advanced search ⚙</button></div>
 <div class="advanced-search-panel" id="advancedSearchPanel" hidden>
  <div class="advanced-panel-head"><b>Refine your discovery</b><span>Search scholarly records with more control.</span></div>
@@ -205,13 +223,14 @@
         </form>
         <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
         <p class="auth-switch" id="authSwitch">New to ATLAS? <button type="button" data-auth-open="signup">Create an account</button></p>
-        <p class="auth-footnote">Your account details are not submitted or stored by this preview.</p>
+        <p class="auth-footnote">Sign-in and account creation are securely handled by DIMA ONE.</p>
       </div>
     </div>
   </section>
 </div>
 
+<div class="calendar-overlay" id="atlasCalendarOverlay" aria-hidden="true"><section class="calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="calendarTitle"><header><div><span class="eyebrow">YOUR WORKSPACE</span><h2 id="calendarTitle">Calendar by ATLAS</h2><p>Events are saved in this browser on this device.</p></div><button type="button" id="calendarClose" aria-label="Close calendar">×</button></header><form id="atlasEventForm" class="calendar-form"><label>Event title<input id="atlasEventTitle" required maxlength="100" placeholder="e.g. Research study session"></label><label>Date<input id="atlasEventDate" type="date" required></label><label>Time<input id="atlasEventTime" type="time"></label><label>Description<input id="atlasEventDescription" maxlength="240" placeholder="Optional details"></label><button type="submit">Add event +</button></form><div class="calendar-list-head"><b>Upcoming events</b><span id="atlasEventCount">0 events</span></div><div id="atlasEventList" class="calendar-event-list"></div></section></div>
 <div class="coming-overlay" id="comingOverlay" hidden><section class="coming-card" role="dialog" aria-modal="true" aria-labelledby="comingTitle"><button type="button" id="comingClose" class="coming-close" aria-label="Close">×</button><span class="coming-icon">✦</span><div class="eyebrow">DIMA SERVICES</div><h2 id="comingTitle">More DIMA apps are on the way</h2><p>This app shortcut is part of the wider DIMA ecosystem. Some services are still being developed. You can already use the available ATLAS tools and open the live DIMA platforms from the DIMA Network directory.</p><button type="button" id="comingDone" class="auth-submit">Got it</button></section></div>
-<footer><a class="brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a><p>Academic discovery for curious minds.</p><small>© <span id="year"></span> ATLAS. Always check the original source for access, accuracy and usage rights.</small></footer>
+<footer><a class="brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a><p>Academic discovery for curious minds.</p><small>© <span id="year"></span> ATLAS BY DIMA. Explore boldly. Verify important information at its source.</small></footer>
 <script src="app.js"></script>
 </body></html>
