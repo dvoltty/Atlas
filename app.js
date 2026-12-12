@@ -287,7 +287,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  applyTheme(localStorage.getItem("atlas_theme")||"royal");select?.addEventListener("change",()=>applyTheme(select.value));
  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(localStorage.getItem("atlas_theme")==="system")applyTheme("system");});
   const rail=document.getElementById("atlasRail"),collapse=document.getElementById("railCollapse"),scrim=document.getElementById("railScrim");
-  const desktopQuery=matchMedia("(min-width: 1081px)");
+  const desktopQuery=matchMedia("(min-width: 1280px)");
   const setExpanded=expanded=>{
    document.body.classList.toggle("rail-expanded",!!expanded);
    if(collapse){collapse.setAttribute("aria-expanded",String(!!expanded));collapse.setAttribute("aria-label",expanded?"Collapse sidebar":"Expand sidebar");collapse.title=expanded?"Collapse sidebar":"Expand sidebar";collapse.querySelector(".rail-collapse-icon").textContent=expanded?"‹":"›";}
