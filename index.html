@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ATLAS — discover academic research, student resources, textbooks, past questions, scholarships and online courses.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d1b3d">\n<meta name="color-scheme" content="light">
 <title>ATLAS — Academic Search & Student Resources</title>
 <link rel="preconnect" href="https://api.openalex.org"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><a class="top-action" href="#search">Start searching <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
+<header class="topbar"><a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a><nav><a href="#explore">Explore</a><a href="#resources">Resources</a><a href="#opportunities">Scholarships</a><a href="#courses">Courses</a></nav><div class="auth-actions"><button class="auth-ghost" type="button" data-auth-open="login">Log in</button><button class="auth-primary" type="button" data-auth-open="signup">Create account <span>↗</span></button></div><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
 <main>
-<section class="hero" id="search"><div class="eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p>
+<section class="hero" id="search"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="eyebrow hero-eyebrow"><span class="pulse"></span> YOUR ACADEMIC WORLD, CONNECTED</div><h1>Find knowledge.<br><span>Go further.</span></h1><p class="hero-copy">One search for research, learning materials, textbooks, past questions, scholarships and courses.</p>
 <form id="searchForm" class="search-box"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="Search a topic, paper, subject or resource…" autocomplete="off" aria-label="Search ATLAS"><button type="submit">Search <span>→</span></button></form>
 <div class="search-options"><span>Explore:</span><button data-query="artificial intelligence in education">AI in education</button><button data-query="climate change">Climate change</button><button data-query="entrepreneurship">Entrepreneurship</button><button data-query="public health">Public health</button></div>
 <div class="hero-note"><span>✦</span> Search scholarly works from open academic indexes. Access availability varies by publisher.</div>
 </section>
-<section class="quick-grid" id="explore">
+<div class="ticker" aria-label="ATLAS features"><div class="ticker-track"><span>RESEARCH DISCOVERY</span><i>✦</i><span>STUDENT RESOURCES</span><i>✦</i><span>GLOBAL SCHOLARSHIPS</span><i>✦</i><span>ONLINE LEARNING</span><i>✦</i><span>RESEARCH DISCOVERY</span><i>✦</i><span>STUDENT RESOURCES</span><i>✦</i><span>GLOBAL SCHOLARSHIPS</span><i>✦</i><span>ONLINE LEARNING</span><i>✦</i></div></div>\n<section class="quick-grid reveal" id="explore">
 <a class="quick-card blue" href="#results" data-search="research papers"><span class="quick-icon">⌕</span><span><b>Research papers</b><small>Articles, journals & theses</small></span><i>↗</i></a>
 <a class="quick-card lilac" href="#resources"><span class="quick-icon">▤</span><span><b>Student resources</b><small>Notes, guides & textbooks</small></span><i>↗</i></a>
 <a class="quick-card amber" href="#resources"><span class="quick-icon">▣</span><span><b>Past questions</b><small>Exam preparation materials</small></span><i>↗</i></a>
 <a class="quick-card green" href="#opportunities"><span class="quick-icon">✧</span><span><b>Scholarships</b><small>Funding & opportunities</small></span><i>↗</i></a>
 </section>
-<section class="results-section" id="results"><div class="section-heading"><div><div class="eyebrow">DISCOVERY ENGINE</div><h2>Academic search results</h2><p id="resultCaption">Search across scholarly works and open research metadata.</p></div><a class="text-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Open Google Scholar ↗</a></div>
+<section class="results-section reveal" id="results"><div class="section-heading"><div><div class="eyebrow">DISCOVERY ENGINE</div><h2>Academic search results</h2><p id="resultCaption">Search across scholarly works and open research metadata.</p></div><a class="text-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Open Google Scholar ↗</a></div>
 <div class="filter-row"><button class="filter active" data-filter="all">All works</button><button class="filter" data-filter="article">Articles</button><button class="filter" data-filter="book">Books</button><button class="filter" data-filter="thesis">Theses</button><label class="year-filter">From year <input id="fromYear" type="number" min="1900" max="2100" placeholder="e.g. 2020"></label></div>
 <div id="resultsList" class="results-list"><div class="empty-state"><div class="empty-symbol">⌕</div><h3>Your next discovery starts here</h3><p>Enter a topic above to search scholarly literature from OpenAlex.</p></div></div>
 <div id="loadMoreWrap" class="load-more-wrap" hidden><button id="loadMore" class="secondary-button">Load more results</button></div>
 </section>
-<section class="resource-section" id="resources"><div class="section-heading"><div><div class="eyebrow">LEARNING LIBRARY</div><h2>Resources for every stage</h2><p>Go directly to trusted platforms and discover materials for your studies.</p></div></div>
+<section class="resource-section reveal" id="resources"><div class="section-heading"><div><div class="eyebrow">LEARNING LIBRARY</div><h2>Resources for every stage</h2><p>Go directly to trusted platforms and discover materials for your studies.</p></div></div>
 <div class="resource-grid">
 <a class="resource-card" href="https://www.openlibrary.org/" target="_blank" rel="noopener"><span class="resource-icon">▤</span><b>Books & e-books</b><p>Discover books and digital reading collections.</p><small>Open Library ↗</small></a>
 <a class="resource-card" href="https://eric.ed.gov/" target="_blank" rel="noopener"><span class="resource-icon">⌘</span><b>Education research</b><p>Find education papers, reports and resources.</p><small>ERIC ↗</small></a>
@@ -37,10 +37,43 @@
 <a class="resource-card" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener"><span class="resource-icon">▥</span><b>Digital library</b><p>Explore a broad collection of learning content.</p><small>National Digital Library ↗</small></a>
 <a class="resource-card" href="https://www.gutenberg.org/" target="_blank" rel="noopener"><span class="resource-icon">▧</span><b>Free classic books</b><p>Read public-domain books and literature.</p><small>Project Gutenberg ↗</small></a>
 </div></section>
-<section class="opportunity-section" id="opportunities"><div class="opportunity-copy"><div class="eyebrow">OPEN DOORS</div><h2>Your next opportunity<br>could start today.</h2><p>Find scholarship calls, grants and student funding opportunities. Always confirm eligibility and deadlines on the official provider's website.</p><a class="light-button" href="https://www.scholarshipportal.com/" target="_blank" rel="noopener">Explore scholarships ↗</a></div><div class="opportunity-links"><a href="https://www.chevening.org/scholarships/" target="_blank" rel="noopener"><span>01</span><b>Chevening Scholarships</b><i>↗</i></a><a href="https://www.mastercardfoundation.org/" target="_blank" rel="noopener"><span>02</span><b>Mastercard Foundation</b><i>↗</i></a><a href="https://educationusa.state.gov/" target="_blank" rel="noopener"><span>03</span><b>EducationUSA</b><i>↗</i></a><a href="https://www.studyinaustralia.gov.au/" target="_blank" rel="noopener"><span>04</span><b>Study in Australia</b><i>↗</i></a></div></section>
-<section class="courses-section" id="courses"><div class="section-heading"><div><div class="eyebrow">KEEP GROWING</div><h2>Learn something new</h2><p>Explore structured courses from established learning platforms.</p></div></div><div class="course-grid"><a href="https://www.coursera.org/" target="_blank" rel="noopener"><b>Coursera</b><span>University and professional courses ↗</span></a><a href="https://www.edx.org/" target="_blank" rel="noopener"><b>edX</b><span>Courses from leading institutions ↗</span></a><a href="https://alison.com/" target="_blank" rel="noopener"><b>Alison</b><span>Free online learning pathways ↗</span></a><a href="https://www.khanacademy.org/" target="_blank" rel="noopener"><b>Khan Academy</b><span>Free lessons and practice ↗</span></a></div></section>
-<section class="callout"><div><div class="eyebrow">ATLAS STUDY SMARTER</div><h2>Knowledge should move you forward.</h2><p>Search widely. Verify sources. Keep learning.</p></div><a href="#search">Back to search ↑</a></section>
+<section class="opportunity-section reveal" id="opportunities"><div class="opportunity-copy"><div class="eyebrow">OPEN DOORS</div><h2>Your next opportunity<br>could start today.</h2><p>Find scholarship calls, grants and student funding opportunities. Always confirm eligibility and deadlines on the official provider's website.</p><a class="light-button" href="https://www.scholarshipportal.com/" target="_blank" rel="noopener">Explore scholarships ↗</a></div><div class="opportunity-links"><a href="https://www.chevening.org/scholarships/" target="_blank" rel="noopener"><span>01</span><b>Chevening Scholarships</b><i>↗</i></a><a href="https://www.mastercardfoundation.org/" target="_blank" rel="noopener"><span>02</span><b>Mastercard Foundation</b><i>↗</i></a><a href="https://educationusa.state.gov/" target="_blank" rel="noopener"><span>03</span><b>EducationUSA</b><i>↗</i></a><a href="https://www.studyinaustralia.gov.au/" target="_blank" rel="noopener"><span>04</span><b>Study in Australia</b><i>↗</i></a></div></section>
+<section class="courses-section reveal" id="courses"><div class="section-heading"><div><div class="eyebrow">KEEP GROWING</div><h2>Learn something new</h2><p>Explore structured courses from established learning platforms.</p></div></div><div class="course-grid"><a href="https://www.coursera.org/" target="_blank" rel="noopener"><b>Coursera</b><span>University and professional courses ↗</span></a><a href="https://www.edx.org/" target="_blank" rel="noopener"><b>edX</b><span>Courses from leading institutions ↗</span></a><a href="https://alison.com/" target="_blank" rel="noopener"><b>Alison</b><span>Free online learning pathways ↗</span></a><a href="https://www.khanacademy.org/" target="_blank" rel="noopener"><b>Khan Academy</b><span>Free lessons and practice ↗</span></a></div></section>
+<section class="callout reveal"><div><div class="eyebrow">ATLAS STUDY SMARTER</div><h2>Knowledge should move you forward.</h2><p>Search widely. Verify sources. Keep learning.</p></div><a href="#search">Back to search ↑</a></section>
 </main>
-<footer><a class="brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a><p>Academic discovery for curious minds.</p><small>© <span id="year"></span> ATLAS. Always check the original source for access, accuracy and usage rights.</small></footer>
+
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+  <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" type="button" aria-label="Close account panel">×</button>
+    <div class="auth-visual">
+      <a class="brand auth-brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a>
+      <div class="auth-visual-content"><span class="auth-kicker">A WORLD OF KNOWLEDGE</span><h2>Make every<br>discovery count.</h2><p>Your academic journey, organised in one place.</p><div class="orbit-art"><span>✦</span><b>A</b><i>⌕</i><em>▤</em></div></div>
+      <small>DISCOVER · LEARN · GROW</small>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="login">Log in</button><button type="button" class="auth-tab" data-auth-tab="signup">Create account</button></div>
+      <div class="auth-form-wrap">
+        <span class="auth-kicker">WELCOME TO ATLAS</span><h2 id="authTitle">Welcome back</h2><p class="auth-subtitle" id="authSubtitle">Continue your journey of discovery.</p>
+        <form id="loginForm" class="account-form">
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<span class="password-field"><input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required><button type="button" class="password-toggle" aria-label="Show password">Show</button></span></label>
+          <button class="forgot-link" type="button" id="forgotPassword">Forgot password?</button>
+          <button class="auth-submit" type="submit">Log in <span>→</span></button>
+        </form>
+        <form id="signupForm" class="account-form" hidden>
+          <label>Full name<input type="text" name="name" placeholder="Your full name" autocomplete="name" required></label>
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Create password<span class="password-field"><input type="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required><button type="button" class="password-toggle" aria-label="Show password">Show</button></span></label>
+          <label class="terms-check"><input type="checkbox" required> <span>I agree to the terms and privacy policy.</span></label>
+          <button class="auth-submit" type="submit">Create my account <span>→</span></button>
+        </form>
+        <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
+        <p class="auth-switch" id="authSwitch">New to ATLAS? <button type="button" data-auth-open="signup">Create an account</button></p>
+        <p class="auth-footnote">Your account details are not submitted or stored by this preview.</p>
+      </div>
+    </div>
+  </section>
+</div>
+\n<footer><a class="brand" href="./"><span class="brand-mark">A</span><span>ATLAS</span></a><p>Academic discovery for curious minds.</p><small>© <span id="year"></span> ATLAS. Always check the original source for access, accuracy and usage rights.</small></footer>
 <script src="app.js"></script>
 </body></html>
