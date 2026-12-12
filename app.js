@@ -94,7 +94,7 @@ async function search(reset=true){
   const context=works.slice(0,8).map(w=>({title:w.title||"Untitled",authors:(w.authorships||[]).slice(0,5).map(a=>a.author?.display_name).filter(Boolean).join(", "),year:w.publication_year||"",abstract:abstractText(w.abstract_inverted_index).slice(0,1600),url:w.primary_location?.landing_page_url||w.doi||w.open_access?.oa_url||""}));
   lastSearchContext=reset?context:lastSearchContext.concat(context).slice(0,8);
   if(reset&&works.length===0){showEmpty("No results found","Try a broader search term, adjust the filters or ask ATLAS INTELLIGENCE to explore the topic.");}
-  else{if(reset)resultsList.innerHTML="";resultsList.insertAdjacentHTML("beforeend",works.map(renderItem).join(""));}
+  else{if(reset)resultsList.innerHTML="";resultsList.insertAdjacentHTML("beforeend",works.map(renderItem).join(""));}if(reset&&window.__atlasHybridMode==="all"&&window.__atlasDirectory){const qLocal=q.toLowerCase();const matches=window.__atlasDirectory.filter(p=>(p[0]+" "+p[1]).toLowerCase().includes(qLocal));if(matches.length)resultsList.insertAdjacentHTML("beforeend",'<div class="hybrid-directory-heading"><b>Relevant DIMA platforms</b><span>Explore the DIMA ecosystem</span></div>'+matches.map(p=>'<article class="hybrid-local-result"><span class="hybrid-local-icon">'+p[3]+'</span><div><h3>'+p[0]+'</h3><p>'+p[1]+'</p><a href="'+p[2]+'" target="_blank" rel="noopener">Visit platform ↗</a></div></article>').join(""));}
   $("#resultCaption").textContent=lastCount.toLocaleString()+" scholarly records found for “"+q+"”. Results are provided by OpenAlex.";
   $("#loadMoreWrap").hidden=!cursor||works.length===0;
   const active=[];if(exact)active.push("Exact phrase");if(author)active.push("Author: "+author);if(fromYear||toYear)active.push((fromYear||"Any")+"–"+(toYear||"Present"));if(openOnly)active.push("Open access");if(sort!=="relevance_score:desc")active.push(sort==="publication_date:desc"?"Newest":"Most cited");
@@ -224,7 +224,7 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  let mode="all";
  const tabs=[...document.querySelectorAll("[data-search-mode]")];
  const note=document.getElementById("hybridSearchNote");
- const platforms=[
+ const platforms=window.__atlasDirectory=[
  ["DE’ Immaculate Model Academy","School admissions, JAMB, WAEC, NECO, Post-UTME and learning.","https://dvoltty.github.io/-DE-Immaculate-Model-Academy/","ACADEMY"],
  ["DIMA CAMPUS","Student community, V-Library, campus networking and entrepreneurship.","https://dvoltty.github.io/DIMA-CAMPUS-/","CAMPUS"],
  ["RIPPLE by DIMA","Creative media, graphics, branding and digital promotion.","https://dvoltty.github.io/ripple-by-dima/","RIPPLE"],
