@@ -37,8 +37,5 @@
  document.getElementById("atlasSearchMenuAction")?.addEventListener("click",()=>{document.getElementById("query")?.focus();document.getElementById("search")?.scrollIntoView({behavior:"smooth",block:"start"});});
  document.getElementById("atlasNetworkMenuLink")?.addEventListener("click",()=>document.getElementById("dimaNetworkToggle")?.click());
  document.getElementById("atlasAccountNetwork")?.addEventListener("click",()=>document.getElementById("dimaNetworkToggle")?.click());
- const dashboard=()=>document.getElementById("atlasDashboardOpen")?.click();
- document.getElementById("atlasProfileOpen")?.addEventListener("click",dashboard);
- document.getElementById("atlasSettingsOpen")?.addEventListener("click",dashboard);
  document.querySelectorAll("#atlasPrimaryNav a").forEach(a=>a.addEventListener("click",()=>{if(a.hash&&a.hash!=="#dima-network"){nav.classList.remove("is-mobile-open");toggle?.setAttribute("aria-expanded","false");toggle&&(toggle.textContent="☰");}}));
 })();
