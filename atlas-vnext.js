@@ -26,7 +26,7 @@
 /* Simplified navigation interactions and responsive account access */
 (()=>{
  const nav=document.getElementById("atlasPrimaryNav"),toggle=document.getElementById("mobileRailOpen"),mobileAccount=document.getElementById("atlasMobileAccount");
- const auth=document.getElementById("authActions"),account=document.getElementById("atlasAccountWrap"),accountMenu=document.getElementById("atlasAccountMenu"),accountTrigger=document.getElementById("atlasAccountTrigger"),tools=document.querySelector(".atlas-header-tools");
+ const auth=document.getElementById("authActions"),account=document.getElementById("atlasUserMenu"),accountMenu=document.getElementById("atlasAccountMenu"),accountTrigger=document.getElementById("atlasAccountTrigger"),tools=document.querySelector(".atlas-header-tools");
  const mobile=window.matchMedia("(max-width:900px)");
  function placeAccount(){if(!mobileAccount||!auth||!account)return;if(mobile.matches){mobileAccount.append(auth,account);}else{tools.insertBefore(auth,account);tools.insertBefore(account,toggle);}}
  placeAccount();mobile.addEventListener?.("change",placeAccount);
