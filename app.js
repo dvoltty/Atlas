@@ -219,3 +219,46 @@ $("#atlasDashboardOpen")?.addEventListener("click",()=>{const panel=$("#atlasDas
  document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);});
 })();
+/* ATLAS HYBRID SEARCH MODES */
+(()=>{
+ let mode="all";
+ const tabs=[...document.querySelectorAll("[data-search-mode]")];
+ const note=document.getElementById("hybridSearchNote");
+ const platforms=[
+ ["DE’ Immaculate Model Academy","School admissions, JAMB, WAEC, NECO, Post-UTME and learning.","https://dvoltty.github.io/-DE-Immaculate-Model-Academy/","ACADEMY"],
+ ["DIMA CAMPUS","Student community, V-Library, campus networking and entrepreneurship.","https://dvoltty.github.io/DIMA-CAMPUS-/","CAMPUS"],
+ ["RIPPLE by DIMA","Creative media, graphics, branding and digital promotion.","https://dvoltty.github.io/ripple-by-dima/","RIPPLE"],
+ ["CONCORD AI","AI learning assistant, explanations, study support and language learning.","https://dvoltty.github.io/concord-ai-by-dima/","AI"],
+ ["DIMA REGISTER","Online CBT, assessments and exam practice.","https://dvoltty.github.io/dima-register/","CBT"],
+ ["DIMA GROOM","Virtual classrooms, online lessons and digital study rooms.","https://dvoltty.github.io/dima-groom/","GROOM"],
+ ["ATLAS","Academic discovery, research search, AI Mode and learning tools.","https://dvoltty.github.io/Atlas/","ATLAS"],
+ ["DIMA ONE","Shared DIMA identity and authentication.","https://dvoltty.github.io/dimaone/","ONE"],
+ ["DIMA PAY","DIMA payment experience and merchant checkout.","https://dvoltty.github.io/dimapay/","PAY"],
+ ["DIMA TREES","Central directory for the DIMA ecosystem.","https://dvoltty.github.io/dimatr.ee/","TREES"],
+ ["DIMA MAIL (Preview)","Preview of the planned DIMA email workspace.","https://dvoltty.github.io/dimamail/","MAIL"]
+ ];
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{
+  mode=tab.dataset.searchMode;
+  tabs.forEach(t=>t.classList.toggle("active",t===tab));
+  if(note)note.textContent=mode==="academic"?"Search scholarly articles, books, dissertations and authors.":mode==="dima"?"Search across DIMA platforms, services and learning destinations.":mode==="web"?"Continue your query on Google Web Search in a new tab.":"Search scholarly literature and discover relevant DIMA platforms. Choose Web search to continue on Google.";
+ }));
+ const form=document.getElementById("searchForm");
+ if(!form)return;
+ form.addEventListener("submit",e=>{
+  if(mode==="web"){
+   e.preventDefault();
+   const q=document.getElementById("query").value.trim();
+   if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q)," _blank","noopener");
+  }
+  if(mode==="dima"){
+   e.preventDefault();
+   const q=document.getElementById("query").value.trim().toLowerCase();
+   const box=document.getElementById("resultsList");
+   if(!q||!box)return;
+   const matches=platforms.filter(p=>(p[0]+" "+p[1]).toLowerCase().includes(q));
+   box.innerHTML=matches.length?matches.map(p=>'<article class="hybrid-local-result"><span class="hybrid-local-icon">'+p[3]+'</span><div><h3>'+p[0]+'</h3><p>'+p[1]+'</p><a href="'+p[2]+'" target="_blank" rel="noopener">Visit platform ↗</a></div></article>').join(""):'<div class="empty-state"><h3>No DIMA platform matched</h3><p>Try a platform name or a service such as learning, AI, campus or payments.</p></div>';
+   const cap=document.getElementById("resultCaption");if(cap)cap.textContent=matches.length+" DIMA platform matches for “"+q+"”.";
+   document.getElementById("results")?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+ });
+})();
