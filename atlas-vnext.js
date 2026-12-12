@@ -18,6 +18,9 @@
  function categoryMatches(category){return activeCategory==="all"||category===activeCategory;}
  search?.addEventListener("input",filterPlatforms);
  filters.forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.networkFilter;filters.forEach(x=>x.classList.toggle("active",x===btn));filterPlatforms();}));
+ const collapseRail=document.getElementById("railCollapse");
+ if(localStorage.getItem("atlas_rail_expanded")==="true"){document.body.classList.add("rail-expanded");if(collapseRail){collapseRail.textContent="›";collapseRail.setAttribute("aria-expanded","true");}}
+ collapseRail?.addEventListener("click",()=>localStorage.setItem("atlas_rail_expanded",String(document.body.classList.contains("rail-expanded"))));
  const rail=document.getElementById("atlasRail");
  if(rail){
   const nav=rail.querySelector(".rail-links");
