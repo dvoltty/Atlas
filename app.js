@@ -41,7 +41,10 @@ function renderAtlasServices(){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)setOpen(false);});
 })();
 function closeAtlasAi(){const overlay=$("#atlasAiOverlay");if(!overlay)return;overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-function openAtlasAi(prefill=""){const overlay=$("#atlasAiOverlay");if(!overlay)return;overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const topic=currentQuery||$("#query").value.trim();$("#atlasAiContext").textContent=topic?"Current ATLAS topic: "+topic+" · "+lastSearchContext.length+" scholarly records attached when available.":"General AI Mode · ask about any topic.";if(prefill){$("#atlasAiInput").value=prefill;}setTimeout(()=>$("#atlasAiInput").focus(),80);}
+function openAtlasAi(prefill=""){const overlay=$("#atlasAiOverlay");if(!overlay)return;overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const topic=currentQuery||$("#query").value.trim();$("#atlasAiContext").textContent=topic?"Current ATLAS topic: "+topic+" · "+lastSearchContext.length+" scholarly records attached when available.":"General AI Mode · ask about any topic.";
+ const sourceBox=$("#atlasAiSources");sourceBox.innerHTML="";sourceBox.hidden=!lastSearchContext.length;
+ lastSearchContext.slice(0,4).forEach(source=>{if(!source.url)return;let url;try{url=new URL(source.url);if(url.protocol!=="https:")return;}catch{return;}const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent=(source.title||"Research source")+" ↗";sourceBox.appendChild(link);});
+ if(prefill){$("#atlasAiInput").value=prefill;}setTimeout(()=>$("#atlasAiInput").focus(),80);}
 $("#aiModeTrigger")?.addEventListener("click",()=>openAtlasAi(currentQuery?"Explain the topic “"+currentQuery+"” using the search results where relevant.":""));
 document.querySelectorAll("[data-open-ai]").forEach(btn=>btn.addEventListener("click",()=>openAtlasAi(currentQuery?"Summarise and explain the ATLAS search results for “"+currentQuery+"”.":"")));
 $("#atlasAiClose")?.addEventListener("click",closeAtlasAi);
