@@ -22,3 +22,23 @@
  let ticking=false;function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";ticking=false;}
  window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});updateProgress();
 })();
+
+/* Simplified navigation interactions and responsive account access */
+(()=>{
+ const nav=document.getElementById("atlasPrimaryNav"),toggle=document.getElementById("mobileRailOpen"),mobileAccount=document.getElementById("atlasMobileAccount");
+ const auth=document.getElementById("authActions"),account=document.getElementById("atlasAccountWrap"),accountMenu=document.getElementById("atlasAccountMenu"),accountTrigger=document.getElementById("atlasAccountTrigger"),tools=document.querySelector(".atlas-header-tools");
+ const mobile=window.matchMedia("(max-width:900px)");
+ function placeAccount(){if(!mobileAccount||!auth||!account)return;if(mobile.matches){mobileAccount.append(auth,account);}else{tools.insertBefore(auth,account);tools.insertBefore(account,toggle);}}
+ placeAccount();mobile.addEventListener?.("change",placeAccount);
+ toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("is-mobile-open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");toggle.textContent=open?"×":"☰";});
+ accountTrigger?.addEventListener("click",()=>{const open=accountMenu.hidden;accountMenu.hidden=!open;accountTrigger.setAttribute("aria-expanded",String(open));});
+ document.addEventListener("click",e=>{if(account&&!account.contains(e.target)){accountMenu.hidden=true;accountTrigger?.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){nav?.classList.remove("is-mobile-open");toggle?.setAttribute("aria-expanded","false");toggle&&(toggle.textContent="☰");accountMenu&&(accountMenu.hidden=true);accountTrigger?.setAttribute("aria-expanded","false");}});
+ document.getElementById("atlasSearchMenuAction")?.addEventListener("click",()=>{document.getElementById("query")?.focus();document.getElementById("search")?.scrollIntoView({behavior:"smooth",block:"start"});});
+ document.getElementById("atlasNetworkMenuLink")?.addEventListener("click",()=>document.getElementById("dimaNetworkToggle")?.click());
+ document.getElementById("atlasAccountNetwork")?.addEventListener("click",()=>document.getElementById("dimaNetworkToggle")?.click());
+ const dashboard=()=>document.getElementById("atlasDashboardOpen")?.click();
+ document.getElementById("atlasProfileOpen")?.addEventListener("click",dashboard);
+ document.getElementById("atlasSettingsOpen")?.addEventListener("click",dashboard);
+ document.querySelectorAll("#atlasPrimaryNav a").forEach(a=>a.addEventListener("click",()=>{if(a.hash&&a.hash!=="#dima-network"){nav.classList.remove("is-mobile-open");toggle?.setAttribute("aria-expanded","false");toggle&&(toggle.textContent="☰");}}));
+})();
