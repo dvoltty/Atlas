@@ -233,4 +233,31 @@
 
 <style id="atlas-install-cta">.atlas-install-cta{max-width:1180px;margin:18px auto;padding:18px 22px;border:1px solid #d9e4f3;border-radius:18px;background:linear-gradient(110deg,#0d1b3d,#163d70);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px}.atlas-install-cta p{margin:5px 0 0;color:#c9d8ed;font-size:13px}.atlas-install-cta a{display:inline-block;background:#f5c45e;color:#10213d;padding:11px 16px;border-radius:10px;font-weight:800;text-decoration:none;white-space:nowrap}@media(max-width:600px){.atlas-install-cta{margin:14px;padding:16px;display:block}.atlas-install-cta a{margin-top:12px}}</style>
 <script>(function(){function add(){if(document.querySelector('.atlas-install-cta'))return;var box=document.createElement('section');box.className='atlas-install-cta';box.innerHTML='<div><strong>Take ATLAS with you</strong><p>Install the native Android app for academic discovery and ATLAS Intelligence.</p></div><a href="https://github.com/dvoltty/Atlas/releases/latest/download/ATLAS.apk">Download Android APK</a>';var main=document.querySelector('main')||document.body;main.insertBefore(box,main.firstChild);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();</script>
+
+<!-- DIMA Android app download panel -->
+<style id="dima-app-download-style">
+.dima-app-download{max-width:1120px;margin:28px auto;padding:24px;border-radius:20px;background:linear-gradient(120deg,#0b1d3a,#174b78);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 14px 36px #071d3426}
+.dima-app-download .dima-app-copy{min-width:0}.dima-app-download .dima-app-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#9bd9f4}
+.dima-app-download h2{font-size:clamp(20px,3vw,27px);margin:7px 0}.dima-app-download p{margin:5px 0;color:#d5e5f3;font-size:13px;line-height:1.65}
+.dima-app-download .dima-app-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dima-app-download a{display:inline-block;padding:12px 17px;border-radius:11px;background:#f4c75e;color:#122744;font-weight:900;text-decoration:none;white-space:nowrap}
+.dima-app-download .dima-app-ios{font-size:12px;color:#d5e5f3}
+@media(max-width:650px){.dima-app-download{margin:16px 12px;padding:19px;display:block}.dima-app-download .dima-app-actions{margin-top:14px}.dima-app-download a{width:100%;text-align:center;white-space:normal}}
+</style>
+<script id="dima-app-download-script">
+(function(){
+ function mount(){
+  var old=document.querySelector('.academy-install-cta,.atlas-install-cta,.dima-app-download');
+  if(old)old.remove();
+  var box=document.createElement('section');
+  box.className='dima-app-download';
+  box.setAttribute('aria-label','Download the Android app');
+  box.innerHTML='<div class="dima-app-copy"><div class="dima-app-kicker">Take it with you</div><h2>Get the ATLAS Android app</h2><p>Explore the web and use ATLAS tools from your Android device. Download the latest Android installer directly from the official project release.</p><p class="dima-app-ios">iPhone and iPad: an iOS app installer is not available from this Android APK.</p></div><div class="dima-app-actions"><a href="https://github.com/dvoltty/Atlas/releases/latest/download/ATLAS.apk" download>Download latest APK</a></div>';
+  var main=document.querySelector('main')||document.body;
+  main.insertBefore(box,main.firstChild);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
 </body></html>
