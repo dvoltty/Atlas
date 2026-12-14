@@ -1,40 +1,59 @@
 name: Build ATLAS Android APK
+
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "android-app/**"
       - ".github/workflows/build-atlas-android.yml"
+
 permissions:
   contents: write
+
 jobs:
   build:
+    name: Build native ATLAS APK
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install Android SDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.9" }
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
       - name: Build APK
         working-directory: android-app
         run: gradle --no-daemon --stacktrace assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: atlas-android-debug-apk
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish latest APK
-        env: { GH_TOKEN: ${{ github.token }} }
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cp android-app/app/build/outputs/apk/debug/app-debug.apk ATLAS.apk
           if gh release view android-latest >/dev/null 2>&1; then
             gh release upload android-latest ATLAS.apk --clobber
           else
-            gh release create android-latest ATLAS.apk --target "${GITHUB_SHA}" --title "ATLAS Android" --notes "Latest ATLAS Android app build."
+            gh release create android-latest ATLAS.apk --target "$GITHUB_SHA" --title "ATLAS Android" --notes "Latest ATLAS Android APK."
           fi
